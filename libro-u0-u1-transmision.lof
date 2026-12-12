@@ -1,0 +1,8 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10pt}
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Modelo canónico de un sistema de comunicación según Claude E. Shannon (1948).}}{3}{figure.1.1}%
+\addvspace {10pt}
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Par fundamental pulso rectangular $(t/T)$ y su espectro normalizado $\abs {W(f)}/T$, señalando los nulos en $k/T$, el nivel de $-3\text { dB}$ y el lóbulo principal.}}{15}{figure.2.1}%
+\addvspace {10pt}
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Respuesta en magnitud normalizada (dB) de las ventanas Rectangular, Hanning, Hamming y Blackman para $N = 64$.}}{20}{figure.3.1}%
+\addvspace {10pt}

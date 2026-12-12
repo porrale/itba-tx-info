@@ -1,0 +1,406 @@
+\documentclass[a4paper, 11pt, twoside, openright]{memoir}
+
+%% --- PREÁMBULO UNIVERSAL (LuaLaTeX / Fontspec) ---
+\usepackage{fontspec}
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Denominaciones editoriales en español compatibles con LuaLaTeX/babel
+\addto\captionsspanish{%
+    \renewcommand{\tablename}{Tabla}%
+    \renewcommand{\listtablename}{Índice de tablas}%
+    \renewcommand{\chaptername}{Capítulo}%
+    \renewcommand{\appendixname}{Apéndice}%
+    \renewcommand{\contentsname}{Contenido}%
+}
+
+% Tipografía Noto: Serif para lectura prolongada de libro y Sans para estructura editorial
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, shapes.geometric}
+
+%% Paleta Institucional ITBA y Acentos Editoriales
+\definecolor{itbablue}{RGB}{0, 82, 147}
+\definecolor{itbadark}{RGB}{12, 26, 46}
+\definecolor{itbacyan}{RGB}{0, 180, 216}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.98}
+
+%% Geometría de Libro (Márgenes asimétricos para encuadernación)
+\settrimmedsize{297mm}{210mm}{*}
+\setlength{\trimtop}{0pt}
+\setlength{\trimedge}{\stockwidth}
+\addtolength{\trimedge}{-\paperwidth}
+\settypeblocksize{225mm}{*}{*}
+\setulmargins{34mm}{*}{*}
+\setlrmarginsandblock{32mm}{26mm}{*}
+\setmarginnotes{12pt}{20mm}{\onelineskip}
+\checkandfixthelayout
+
+%% Estilo de Capítulos (Estilo Libro Técnico)
+\makeatletter
+\makechapterstyle{itbabook}{%
+    \chapterstyle{default}
+    \renewcommand*{\chapnamefont}{\normalfont\large\sffamily\bfseries\color{itbablue}}
+    \renewcommand*{\chapnumfont}{\normalfont\fontsize{38}{42}\selectfont\sffamily\bfseries\color{itbablue}}
+    \renewcommand*{\chaptitlefont}{\normalfont\Huge\sffamily\bfseries\color{itbadark}\raggedright}
+    \renewcommand*{\printchaptername}{%
+        \chapnamefont\MakeUppercase{\@chapapp}%
+    }
+    \renewcommand*{\chapternamenum}{\space}
+    \renewcommand*{\printchapternum}{\chapnumfont\thechapter}
+    \renewcommand*{\afterchapternum}{\par\nobreak\vskip 6pt\hrule height 1.5pt\par\nobreak\vskip 14pt}
+    \renewcommand*{\afterchaptertitle}{\par\nobreak\vskip 28pt}
+}
+\makeatother
+\chapterstyle{itbabook}
+
+%% Estilos de Secciones y Subsecciones
+\setsecheadstyle{\Large\bfseries\sffamily\color{itbadark}\raggedright}
+\setsubsecheadstyle{\large\bfseries\sffamily\color{itbablue}\raggedright}
+\setsubsubsecheadstyle{\normalsize\bfseries\sffamily\raggedright}
+\setparaheadstyle{\normalsize\bfseries\sffamily\raggedright}
+
+%% Encabezados y Pies de Página de Libro (Páginas Pares e Impares)
+\makepagestyle{itbalibro}
+\makeevenhead{itbalibro}{\small\sffamily\bfseries\thepage}{}{\small\sffamily\color{gray}\leftmark}
+\makeoddhead{itbalibro}{\small\sffamily\color{gray}\rightmark}{}{\small\sffamily\bfseries\thepage}
+\makeevenfoot{itbalibro}{\scriptsize\sffamily\color{gray}ITBA -- 25.26 Transmisión de la Información}{}{}
+\makeoddfoot{itbalibro}{}{}{\scriptsize\sffamily\color{gray}Ingeniería Electrónica}
+\makeheadrule{itbalibro}{\textwidth}{0.4pt}
+\aliaspagestyle{chapter}{plain}
+\pagestyle{itbalibro}
+
+%% Matemática y Entornos de Teoremas
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+
+\declaretheorem[style = plain, numberwithin = chapter, name = Teorema]{theorem}
+\declaretheorem[style = plain,      sibling = theorem, name = Corolario]{corollary}
+\declaretheorem[style = plain,      sibling = theorem, name = Lema]{lemma}
+\declaretheorem[style = plain,      sibling = theorem, name = Proposición]{proposition}
+\declaretheorem[style = definition, sibling = theorem, name = Definición]{definition}
+\declaretheorem[style = definition, sibling = theorem, name = Ejemplo]{example}
+\declaretheorem[style = remark,    numbered = no,      name = Observación]{remark}
+
+%% Delimitadores, Operadores y Conjuntos
+\DeclarePairedDelimiter{\p}{\lparen}{\rparen}
+\DeclarePairedDelimiter{\set}{\lbrace}{\rbrace}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\newcommand{\diff}{\mathop{}\!\mathrm{d}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\renewcommand{\P}{\mathbb{P}}
+
+\renewcommand{\a}{\mathbf{a}}
+\renewcommand{\b}{\mathbf{b}}
+\renewcommand{\c}{\mathbf{c}}
+\renewcommand{\v}{\mathbf{v}}
+\newcommand{\w}{\mathbf{w}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+\newcommand{\z}{\mathbf{z}}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\1}{\mathbf{1}}
+
+\renewcommand{\qedsymbol}{\(\blacksquare\)}
+
+%% Tablas y Bloques de Código (Python / MATLAB)
+\usepackage{booktabs}
+\usepackage{listings}
+
+\lstdefinestyle{bookcode}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray}\itshape,
+    keywordstyle=\color{itbablue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{teal},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=6pt,                  
+    tabsize=4,
+    frame=tb,
+    rulecolor=\color{itbablue!50}
+}
+\lstset{style=bookcode, language=Python}
+
+%% Bibliografía (Norma ISO 690:2021)
+\usepackage[backend    = biber,
+            style      = iso-authoryear,
+            sortcites  = true,
+            giveninits = true,
+            doi        = true,
+            isbn       = true,
+            url        = true]{biblatex}
+% Descomentar al enlazar el archivo .bib:
+% \addbibresource{referencias.bib}
+
+%% Referencias Cruzadas
+\usepackage{varioref}
+\usepackage[pdfusetitle, colorlinks=true, linkcolor=itbablue, citecolor=itbablue, urlcolor=itbablue]{hyperref}
+\urlstyle{sf}
+\usepackage[nameinlink, capitalize, noabbrev]{cleveref}
+
+%% =========================================================================
+%% INICIO DEL DOCUMENTO (ESTRUCTURA DE LIBRO)
+%% =========================================================================
+\begin{document}
+
+%% -------------------------------------------------------------------------
+%% FRONTMATTER: Portada, Página Legal, Prefacio e Índices (Numeración Romana)
+%% -------------------------------------------------------------------------
+\frontmatter
+
+% Portada Editorial Moderna con Gráficos Vectoriales (TikZ)
+\begin{titlingpage}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture, overlay]
+        % Fondo principal azul marino profundo
+        \fill[itbadark] (current page.south west) rectangle (current page.north east);
+        
+        % Franja vertical lateral izquierda en azul institucional y filete cian
+        \fill[itbablue] (current page.south west) rectangle ($(current page.north west) + (1.8cm, 0)$);
+        \fill[itbacyan] ($(current page.south west) + (1.8cm, 0)$) rectangle ($(current page.north west) + (1.92cm, 0)$);
+
+        % Grilla técnica sutil en el fondo
+        \draw[white, opacity=0.05, step=1cm] ($(current page.south west) + (2cm, 0)$) grid (current page.north east);
+
+        % Ilustración vectorial: Canal, modulación y red de información (zona media-baja)
+        \begin{scope}[shift={($(current page.east) + (-7.5cm, -1.8cm)$)}]
+            % Ondas portadoras / espectros estilizados
+            \draw[itbacyan, line width=1.4pt, opacity=0.85, domain=-5.5:5.5, samples=160]
+                plot (\x, {1.4*sin(deg(1.8*\x))*exp(-0.08*\x*\x)});
+            \draw[white, line width=0.8pt, opacity=0.45, domain=-5.5:5.5, samples=160]
+                plot (\x, {-1.1*cos(deg(2.4*\x))*exp(-0.06*\x*\x)});
+            \draw[itbablue!70!white, line width=1pt, opacity=0.7, domain=-5.5:5.5, samples=140]
+                plot (\x, {0.8*sin(deg(3.1*\x + 0.8))*exp(-0.05*\x*\x)});
+
+            % Nodos de constelación / grafo de codificación conectados
+            \foreach \x/\y/\r in {-4.2/1.9/3pt, -2.5/2.5/4pt, -0.6/1.6/3.5pt, 1.5/2.4/4.5pt, 3.6/1.7/3pt, 4.8/2.2/3.5pt,
+                                 -3.4/-1.8/3.5pt, -1.2/-2.3/4pt, 0.9/-1.7/3pt, 2.9/-2.2/4pt, 4.5/-1.5/3pt} {
+                \fill[itbacyan, opacity=0.9] (\x,\y) circle (\r);
+                \draw[white, opacity=0.4] (\x,\y) circle (\r + 2.5pt);
+            }
+            \draw[itbacyan, opacity=0.35, line width=0.7pt]
+                (-4.2,1.9) -- (-2.5,2.5) -- (-0.6,1.6) -- (1.5,2.4) -- (3.6,1.7) -- (4.8,2.2)
+                (-3.4,-1.8) -- (-1.2,-2.3) -- (0.9,-1.7) -- (2.9,-2.2) -- (4.5,-1.5)
+                (-2.5,2.5) -- (-1.2,-2.3) (-0.6,1.6) -- (0.9,-1.7) (1.5,2.4) -- (2.9,-2.2);
+
+            % Secuencia binaria decorativa de entropía / canal
+            \node[white, opacity=0.28, font=\ttfamily\scriptsize] at (0, 3.1)
+                {01001001\quad 01010100\quad 01000010\quad 01000001\quad 10110010\quad 01101101};
+            \node[itbacyan, opacity=0.35, font=\ttfamily\scriptsize] at (0, -3.0)
+                {$H(X) = -\sum p(x_i)\log_2 p(x_i)$ \qquad\qquad $C = B\log_2(1 + S/N)$};
+        \end{scope}
+
+        % Encabezado Institucional Superior
+        \node[anchor=north west, text width=15.5cm] at ($(current page.north west) + (2.8cm, -2.2cm)$) {
+            {\sffamily\bfseries\fontsize{11}{13}\selectfont\color{itbacyan} INSTITUTO TECNOLÓGICO DE BUENOS AIRES (ITBA)}\\[0.25cm]
+            {\sffamily\fontsize{9.5}{12}\selectfont\color{white!80} DEPARTAMENTO DE SISTEMAS DIGITALES Y DATOS \quad|\quad CÁTEDRA 25.26}
+        };
+
+        % Bloque Central de Título y Subtítulo
+        \node[anchor=north west, text width=15.5cm] at ($(current page.north west) + (2.8cm, -5.0cm)$) {
+            {\sffamily\bfseries\fontsize{10}{12}\selectfont\color{itbacyan} MONOGRAFÍA Y COMPENDIO TÉCNICO}\\[0.5cm]
+            {\sffamily\bfseries\fontsize{32}{38}\selectfont\color{white} Teoría de la Información\\y Sistemas de Codificación}\\[0.7cm]
+            \textcolor{itbacyan}{\rule{4.5cm}{2.5pt}}\\[0.7cm]
+            {\sffamily\fontsize{14}{20}\selectfont\color{white!85} Fundamentos Matemáticos, Modelos de Canal,\\Codificación Óptima y Simulaciones Numéricas}
+        };
+
+        % Caja inferior de Autores y Edición
+        \fill[white, opacity=0.06] ($(current page.south west) + (2.8cm, 2.2cm)$) rectangle ($(current page.south east) + (-1.8cm, 6.2cm)$);
+        \draw[itbacyan, line width=1pt] ($(current page.south west) + (2.8cm, 2.2cm)$) -- ($(current page.south west) + (2.8cm, 6.2cm)$);
+
+        \node[anchor=south west, text width=14.8cm] at ($(current page.south west) + (3.3cm, 2.5cm)$) {
+            {\sffamily\bfseries\fontsize{9.5}{12}\selectfont\color{itbacyan} AUTORES}\\[0.25cm]
+            {\sffamily\fontsize{10.5}{15}\selectfont\color{white}
+                Apellido, Nombre 1 \textcolor{white!60}{(Legajo XXXXX)} \quad $\cdot$ \quad
+                Apellido, Nombre 2 \textcolor{white!60}{(Legajo XXXXX)}\\[0.1cm]
+                Apellido, Nombre 3 \textcolor{white!60}{(Legajo XXXXX)}
+            }\\[0.55cm]
+            {\sffamily\fontsize{9}{12}\selectfont\color{white!70}
+                25.26 Transmisión de la Información --- Ingeniería Electrónica \hfill Buenos Aires, Edición 2026
+            }
+        };
+    \end{tikzpicture}
+    \null
+\end{titlingpage}
+
+% Página de Créditos / Edición
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{flushleft}
+    \small\sffamily
+    \textbf{Teoría de la Información y Sistemas de Codificación}\\
+    Cátedra 25.26 -- Transmisión de la Información\\
+    Instituto Tecnológico de Buenos Aires (ITBA)\\[1em]
+    \textit{Material de estudio y referencia técnica elaborado en el marco de la asignatura.}\\
+    Compilado con \LaTeX{} (clase \texttt{memoir}) bajo estándares bibliográficos ISO 690:2021.\\[1em]
+    Primera edición: 2026\\
+    Buenos Aires, República Argentina.
+\end{flushleft}
+\clearpage
+
+% Prefacio
+\chapter*{Prefacio}
+\addcontentsline{toc}{chapter}{Prefacio}
+
+Esta obra reúne de manera sistemática los fundamentos teóricos, demostraciones formales e implementaciones computacionales correspondientes a la asignatura \textbf{25.26 Transmisión de la Información}. A lo largo de los capítulos se desarrolla el paradigma establecido por Claude E. Shannon en 1948, articulando el rigor matemático de la probabilidad y los procesos estocásticos con la ingeniería de los sistemas digitales modernos.
+
+\section*{Organización del libro}
+El texto está estructurado en partes temáticas que progresan desde la medida de la información en fuentes discretas hasta los límites fundamentales de transmisión en canales ruidosos:
+\begin{itemize}
+    \item \textbf{Parte I (Fundamentos y Codificación de Fuente):} Introduce la entropía, las fuentes con memoria de Markov, las desigualdades de Kraft-McMillan y los algoritmos óptimos de compresión sin pérdida.
+    \item \textbf{Parte II (Canales y Codificación de Control de Errores):} Aborda la información mutua, la capacidad de canal discreto y continuo (Shannon-Hartley) y los códigos detectores y correctores de errores.
+    \item \textbf{Apéndices:} Proveen tablas de referencia, un repaso de variables aleatorias y guías de simulación numérica en Python.
+\end{itemize}
+
+% Índices Generales
+\clearpage
+\tableofcontents*
+\clearpage
+\listoffigures*
+\clearpage
+\listoftables*
+
+%% -------------------------------------------------------------------------
+%% MAINMATTER: Partes y Capítulos del Libro (Numeración Arábiga)
+%% -------------------------------------------------------------------------
+\mainmatter
+
+\part{Fundamentos y Codificación de Fuente}
+
+\chapter{Medidas de Información y Entropía}
+\label{cap:entropia}
+
+La teoría matemática de la comunicación establece un marco cuantitativo para medir la incertidumbre asociada a una fuente de mensajes y determinar el límite físico de compresión de datos sin pérdida de información.
+
+\section{Fuentes Discretas sin Memoria}
+\label{sec:fuentes_dms}
+
+Una fuente discreta sin memoria (DMS, por sus siglas en inglés) emite una secuencia de símbolos independientes e idénticamente distribuidos pertenecientes a un alfabeto finito.
+
+\begin{definition}[Entropía de Shannon]
+    \label{def:entropia_libro}
+    Sea \(X\) una variable aleatoria discreta con alfabeto \(\mathcal{X} = \{x_1, x_2, \dots, x_n\}\) y distribución de probabilidad \(p(x_i) = \P(X = x_i)\). La entropía \(H(X)\) se define como el valor esperado de la autoinformación:
+    \begin{align}
+        \label{eq:entropia_libro}
+        H(X) = -\sum_{i=1}^{n} p(x_i) \log_2 p(x_i) \quad [\text{bits/símbolo}].
+    \end{align}
+\end{definition}
+
+\begin{theorem}[Cotas de la Entropía]
+    \label{thm:cotas_entropia}
+    Para toda fuente discreta \(X\) de alfabeto de cardinalidad \(n = \abs{\mathcal{X}}\), se cumple:
+    \begin{align}
+        \label{eq:cotas_entropia}
+        0 \leq H(X) \leq \log_2(n),
+    \end{align}
+    donde la igualdad inferior se alcanza si y solo si la fuente es determinística (\(p(x_k) = 1\) para algún \(k\)), y la igualdad superior si y solo si los símbolos son equiprobables (\(p(x_i) = 1/n\) para todo \(i\)).
+\end{theorem}
+
+\begin{proof}
+    La no negatividad se deduce directamente de que \(0 \leq p(x_i) \leq 1 \implies -\log_2 p(x_i) \geq 0\). La cota superior se demuestra aplicando la desigualdad de Jensen a la función estrictamente cóncava \(f(u) = \log_2(u)\).
+\end{proof}
+
+\section{Fuentes de Markov y Reducción de Incertidumbre}
+\label{sec:markov}
+
+Cuando existe dependencia estadística entre símbolos consecutivos, la fuente se modela mediante una cadena de Markov ergódica \(S\). Si denotamos por \(\overline{S}\) a su fuente afín (sin memoria, con las mismas probabilidades estacionarias), se verifica que \(H(S) \leq H(\overline{S})\).
+
+\begin{example}[Cálculo numérico de entropía en Python]
+    \label{ex:python_entropia}
+    En \cref{lst:libro_entropia} se presenta una rutina para evaluar \(H(X)\) y la eficiencia de codificación \(\eta = H(X)/\overline{L}\).
+\end{example}
+
+\begin{lstlisting}[caption={Evaluación de entropía y eficiencia de fuente en Python.}, label={lst:libro_entropia}]
+import numpy as np
+
+def entropia_shannon(probabilidades: np.ndarray) -> float:
+    p = probabilidades[probabilidades > 0]
+    return float(-np.sum(p * np.log2(p)))
+\end{lstlisting}
+
+\section*{Ejercicios Propuestos del Capítulo \thechapter}
+\addcontentsline{toc}{section}{Ejercicios Propuestos del Capítulo \thechapter}
+
+\begin{enumerate}
+    \item Demuestre que para una fuente binaria con probabilidad \(p\), la función de entropía binaria \(H_b(p) = -p\log_2 p - (1-p)\log_2(1-p)\) alcanza su máximo global en \(p = 0.5\).
+    \item Considere una fuente de Markov de primer orden con matriz de transición simétrica con probabilidad de permanencia \(q = 0.8\). Calcule \(H(S)\) y compárela con \(H(\overline{S})\).
+\end{enumerate}
+
+\part{Capacidad de Canal y Codificación}
+
+\chapter{Canales Discretos y Continuos}
+\label{cap:canales}
+
+En esta segunda parte se analiza la transmisión confiable de información a través de medios físicos perturbados por ruido estadístico.
+
+\section{Capacidad del Canal Gaussiano (AWGN)}
+\label{sec:awgn}
+
+\begin{theorem}[Teorema de Shannon-Hartley]
+    \label{thm:shannon_hartley_libro}
+    La capacidad \(C\) de un canal continuo de ancho de banda \(B\) [Hz] afectado por ruido blanco gaussiano aditivo de densidad espectral unilateral \(N_0\) [W/Hz] y potencia media de señal \(S\) [W] está dada por:
+    \begin{align}
+        \label{eq:shannon_hartley_libro}
+        C = B \log_2 \p*{1 + \frac{S}{N_0 B}} \quad [\text{bits/s}].
+    \end{align}
+\end{theorem}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Valores de capacidad normalizada \(C/B\) en función de la relación señal a ruido.}
+    \label{tab:capacidad_awgn}
+    \begin{tabular}{@{}ccc@{}}
+        \toprule
+        \(\boldsymbol{S/N}\) \textbf{[dB]} & \(\boldsymbol{S/N}\) \textbf{(lineal)} & \(\boldsymbol{C/B}\) \textbf{[bits/s/Hz]} \\
+        \midrule
+        0 & 1.00 & 1.000 \\
+        10 & 10.00 & 3.459 \\
+        20 & 100.00 & 6.658 \\
+        30 & 1000.00 & 9.967 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+%% -------------------------------------------------------------------------
+%% BACKMATTER: Apéndices y Referencias Bibliográficas
+%% -------------------------------------------------------------------------
+\backmatter
+\appendix
+
+\chapter{Tablas Matemáticas y Probabilidad}
+\label{ap:probabilidad}
+
+Resumen de identidades logarítmicas, desigualdad de Jensen, desigualdad de Markov y propiedades de la función \(Q(x)\) para el análisis de tasa de error de bit (BER).
+
+% Descomentar para imprimir la bibliografía vinculada en formato ISO 690:2021:
+% \printbibliography[title={Bibliografía}]
+
+\end{document}

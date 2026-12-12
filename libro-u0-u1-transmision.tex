@@ -1,0 +1,871 @@
+\documentclass[a4paper, 11pt, twoside, openright]{memoir}
+
+%% --- PREÁMBULO UNIVERSAL (LuaLaTeX / Fontspec) ---
+\usepackage{fontspec}
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Denominaciones editoriales en español compatibles con LuaLaTeX/babel
+\addto\captionsspanish{%
+    \renewcommand{\tablename}{Tabla}%
+    \renewcommand{\listtablename}{Índice de tablas}%
+    \renewcommand{\chaptername}{Capítulo}%
+    \renewcommand{\appendixname}{Apéndice}%
+    \renewcommand{\contentsname}{Contenido}%
+}
+
+% Tipografía Noto: Serif para lectura prolongada de libro y Sans para estructura editorial
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, shapes.geometric}
+
+%% Paleta Institucional ITBA y Acentos Editoriales
+\definecolor{itbablue}{RGB}{0, 82, 147}
+\definecolor{itbadark}{RGB}{12, 26, 46}
+\definecolor{itbacyan}{RGB}{0, 180, 216}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.98}
+
+%% Geometría de Libro (Márgenes asimétricos para encuadernación)
+\settrimmedsize{297mm}{210mm}{*}
+\setlength{\trimtop}{0pt}
+\setlength{\trimedge}{\stockwidth}
+\addtolength{\trimedge}{-\paperwidth}
+\settypeblocksize{225mm}{*}{*}
+\setulmargins{34mm}{*}{*}
+\setlrmarginsandblock{32mm}{26mm}{*}
+\setmarginnotes{12pt}{20mm}{\onelineskip}
+\checkandfixthelayout{}
+
+%% Estilo de Capítulos (Estilo Libro Técnico)
+\makeatletter
+\makechapterstyle{itbabook}{%
+    \chapterstyle{default}
+    \renewcommand*{\chapnamefont}{\normalfont\large\sffamily\bfseries\color{itbablue}}
+    \renewcommand*{\chapnumfont}{\normalfont\fontsize{38}{42}\selectfont\sffamily\bfseries\color{itbablue}}
+    \renewcommand*{\chaptitlefont}{\normalfont\Huge\sffamily\bfseries\color{itbadark}\raggedright}
+    \renewcommand*{\printchaptername}{%
+        \chapnamefont\MakeUppercase{\@chapapp}%
+    }
+    \renewcommand*{\chapternamenum}{\space}
+    \renewcommand*{\printchapternum}{\chapnumfont\thechapter}
+    \renewcommand*{\afterchapternum}{\par\nobreak\vskip 6pt\hrule height 1.5pt\par\nobreak\vskip 14pt}
+    \renewcommand*{\afterchaptertitle}{\par\nobreak\vskip 28pt}
+}
+\makeatother
+\chapterstyle{itbabook}
+
+%% Estilos de Secciones y Subsecciones
+\setsecheadstyle{\Large\bfseries\sffamily\color{itbadark}\raggedright}
+\setsubsecheadstyle{\large\bfseries\sffamily\color{itbablue}\raggedright}
+\setsubsubsecheadstyle{\normalsize\bfseries\sffamily\raggedright}
+\setparaheadstyle{\normalsize\bfseries\sffamily\raggedright}
+
+%% Encabezados y Pies de Página de Libro (Páginas Pares e Impares)
+\makepagestyle{itbalibro}
+\makeevenhead{itbalibro}{\small\sffamily\bfseries\thepage}{}{\small\sffamily\color{gray}\leftmark}
+\makeoddhead{itbalibro}{\small\sffamily\color{gray}\rightmark}{}{\small\sffamily\bfseries\thepage}
+\makeevenfoot{itbalibro}{\scriptsize\sffamily\color{gray}ITBA 25.26 Transmisión de la Información}{}{}
+\makeoddfoot{itbalibro}{}{}{\scriptsize\sffamily\color{gray}Ingeniería Electrónica}
+\makeheadrule{itbalibro}{\textwidth}{0.4pt}
+\aliaspagestyle{chapter}{plain}
+\pagestyle{itbalibro}
+
+%% Matemática y Entornos de Teoremas
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+
+\declaretheorem[style = plain, numberwithin = chapter, name = Teorema]{theorem}
+\declaretheorem[style = plain,      sibling = theorem, name = Corolario]{corollary}
+\declaretheorem[style = plain,      sibling = theorem, name = Lema]{lemma}
+\declaretheorem[style = plain,      sibling = theorem, name = Proposición]{proposition}
+\declaretheorem[style = definition, sibling = theorem, name = Definición]{definition}
+\declaretheorem[style = definition, sibling = theorem, name = Ejemplo]{example}
+\declaretheorem[style = remark,    numbered = no,      name = Observación]{remark}
+
+%% Delimitadores, Operadores y Conjuntos
+\DeclarePairedDelimiter{\p}{\lparen}{\rparen}
+\DeclarePairedDelimiter{\set}{\lbrace}{\rbrace}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\newcommand{\diff}{\mathop{}\!\mathrm{d}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\renewcommand{\P}{\mathbb{P}}
+
+\renewcommand{\a}{\mathbf{a}}
+\renewcommand{\b}{\mathbf{b}}
+\renewcommand{\c}{\mathbf{c}}
+\renewcommand{\v}{\mathbf{v}}
+\newcommand{\w}{\mathbf{w}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+\newcommand{\z}{\mathbf{z}}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\1}{\mathbf{1}}
+
+\renewcommand{\qedsymbol}{\(\blacksquare\)}
+
+%% Tablas y Bloques de Código (Python / MATLAB)
+\usepackage{booktabs}
+\usepackage{listings}
+
+\lstdefinestyle{bookcode}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray}\itshape,
+    keywordstyle=\color{itbablue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{teal},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=6pt,                  
+    tabsize=4,
+    frame=tb,
+    rulecolor=\color{itbablue!50}
+}
+\lstset{style=bookcode, language=Python}
+
+%% Bibliografía (Norma ISO 690:2021)
+\usepackage[backend    = biber,
+            style      = iso-authoryear,
+            sortcites  = true,
+            giveninits = true,
+            doi        = true,
+            isbn       = true,
+            url        = true]{biblatex}
+% Descomentar al enlazar el archivo .bib:
+% \addbibresource{referencias.bib}
+
+%% Referencias Cruzadas
+\usepackage{varioref}
+\usepackage[pdfusetitle, colorlinks=true, linkcolor=itbablue, citecolor=itbablue, urlcolor=itbablue]{hyperref}
+\urlstyle{sf}
+\usepackage[nameinlink, capitalize, noabbrev]{cleveref}
+
+%% =========================================================================
+%% INICIO DEL DOCUMENTO (ESTRUCTURA DE LIBRO)
+%% =========================================================================
+\begin{document}
+
+
+% =========================================================================
+% CÓDIGO DE LA CARÁTULA (Página A4 completa con posición exacta)
+% =========================================================================
+
+% =========================================================================
+% CÓDIGO DE LA CARÁTULA (Página A4 completa con posición exacta)
+% =========================================================================
+\begin{titlingpage}
+    \thispagestyle{empty}
+    \AddToShipoutPictureBG*{%
+        \begin{tikzpicture}[x=1mm, y=1mm]
+            % Lienzo exacto A4 (210mm x 297mm)
+            \useasboundingbox (0,0) rectangle (210,297);
+
+            % Fondo principal azul marino profundo
+            \fill[itbadark] (0,0) rectangle (210,297);
+            
+            % Franja vertical lateral izquierda en azul institucional y filete cian
+            \fill[itbablue] (0,0) rectangle (18,297);
+            \fill[itbacyan] (18,0) rectangle (19.2,297);
+
+            % Grilla técnica sutil en el fondo (paso de 10mm)
+            \draw[white, opacity=0.05, step=10] (20,0) grid (210,297);
+
+            % Ilustración vectorial: Canal, modulación y red de información (zona media-baja)
+            \begin{scope}[shift={(115, 118)}, x=10mm, y=10mm]
+                % Ondas portadoras / espectros estilizados
+                \draw[itbacyan, line width=1.4pt, opacity=0.85, domain=-5.5:5.5, samples=160]
+                    plot (\x, {1.4*sin(deg(1.8*\x))*exp(-0.08*\x*\x)});
+                \draw[white, line width=0.8pt, opacity=0.45, domain=-5.5:5.5, samples=160]
+                    plot (\x, {-1.1*cos(deg(2.4*\x))*exp(-0.06*\x*\x)});
+                \draw[itbablue!70!white, line width=1pt, opacity=0.7, domain=-5.5:5.5, samples=140]
+                    plot (\x, {0.8*sin(deg(3.1*\x + 0.8))*exp(-0.05*\x*\x)});
+
+                % Nodos de constelación / grafo de codificación conectados
+                \foreach \x/\y/\r in {-4.2/1.9/3pt, -2.5/2.5/4pt, -0.6/1.6/3.5pt, 1.5/2.4/4.5pt, 3.6/1.7/3pt, 4.8/2.2/3.5pt,
+                                     -3.4/-1.8/3.5pt, -1.2/-2.3/4pt, 0.9/-1.7/3pt, 2.9/-2.2/4pt, 4.5/-1.5/3pt} {
+                    \fill[itbacyan, opacity=0.9] (\x,\y) circle (\r);
+                    \draw[white, opacity=0.4] (\x,\y) circle (\r + 2.5pt);
+                }
+                \draw[itbacyan, opacity=0.35, line width=0.7pt]
+                    (-4.2,1.9) -- (-2.5,2.5) -- (-0.6,1.6) -- (1.5,2.4) -- (3.6,1.7) -- (4.8,2.2)
+                    (-3.4,-1.8) -- (-1.2,-2.3) -- (0.9,-1.7) -- (2.9,-2.2) -- (4.5,-1.5)
+                    (-2.5,2.5) -- (-1.2,-2.3) (-0.6,1.6) -- (0.9,-1.7) (1.5,2.4) -- (2.9,-2.2);
+
+                % Secuencia binaria y ecuaciones fundamentales decorativas
+                \node[white, opacity=0.28, font=\ttfamily\scriptsize] at (0, 3.1)
+                    {01001001\quad 01010100\quad 01000010\quad 01000001\quad 10110010\quad 01101101};
+                \node[itbacyan, opacity=0.38, font=\ttfamily\scriptsize] at (0, -3.0)
+                    {$H(X) = -\sum p(x_i)\log_2 p(x_i)$ \qquad\qquad $C = B\log_2(1 + S/N)$};
+            \end{scope}
+
+            % Encabezado Institucional Superior con Logo Vectorial ITBA (sin tikzpicture anidado)
+            \node[anchor=north west, inner sep=0pt, font=\sffamily\bfseries\fontsize{24}{24}\selectfont\color{white}] at (26, 275.5) {ITBA};
+            \draw[itbadark, line width=1.6pt] (25.5, 274.5) -- (45.5, 266.0);
+            \node[anchor=north west, text width=132mm, inner sep=0pt] at (60, 275.5) {
+                {\sffamily\bfseries\fontsize{10.5}{12.5}\selectfont\color{itbacyan} INSTITUTO TECNOLÓGICO DE BUENOS AIRES}\\[1.8mm]
+                {\sffamily\fontsize{9}{11}\selectfont\color{white!80} DEPARTAMENTO DE SISTEMAS DIGITALES Y DATOS \quad|\quad CÁTEDRA 25.26}
+            };
+
+            % Bloque Central de Título y Subtítulo
+            \node[anchor=north west, text width=165mm, inner sep=0pt] at (26, 247) {
+                {\sffamily\bfseries\fontsize{10}{12}\selectfont\color{itbacyan} APUNTES DE CÁTEDRA -- UNIDADES 0 Y 1}\\[5mm]
+                {\sffamily\bfseries\fontsize{30}{36}\selectfont\color{white} Transmisión de la Información:\\Fundamentos y\\Análisis Espectral}\\[7mm]
+                \textcolor{itbacyan}{\rule{45mm}{2.5pt}}\\[7mm]
+                {\sffamily\fontsize{13.5}{19}\selectfont\color{white!85} Modelo de Shannon, Interfaces Biológicas, Transformada de Fourier,\\Densidad Espectral de Potencia y Criterios de Ancho de Banda}
+            };
+
+            % Caja inferior de Cátedra y Edición
+            \fill[white, opacity=0.06] (26, 22) rectangle (194, 62);
+            \draw[itbacyan, line width=1pt] (26, 22) -- (26, 62);
+
+            \node[anchor=south west, text width=158mm, inner sep=0pt] at (31, 26) {
+                {\sffamily\bfseries\fontsize{9.5}{12}\selectfont\color{itbacyan} CÁTEDRA Y REPOSITORIO COMPUTACIONAL}\\[2.5mm]
+                {\sffamily\fontsize{10.5}{15}\selectfont\color{white}
+                    25.26 Transmisión de la Información --- Ingeniería Electrónica
+                }\\[1.5mm]
+                {\sffamily\fontsize{9.5}{14}\selectfont\color{white!80}
+                    Cuadernos interactivos en Python / Google Colab: \texttt{github.com/porrale/itba-tx-info}
+                }\\[5mm]
+                {\sffamily\fontsize{9}{12}\selectfont\color{white!70}
+                    Programa Analítico v1.0 \hfill Buenos Aires, República Argentina
+                }
+            };
+        \end{tikzpicture}%
+    }
+    \null{}
+\end{titlingpage}
+
+% Página de Créditos / Edición
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{flushleft}
+    \small\sffamily
+    \textbf{Transmisión de la Información: Fundamentos y Análisis Espectral (Unidades 0 y 1)}\\
+    Cátedra 25.26 Transmisión de la Información\\
+    Departamento de Sistemas Digitales y Datos\\
+    Instituto Tecnológico de Buenos Aires (ITBA)\\[1em]
+    \textit{Material teórico de cátedra alineado al Programa Analítico v1.0.}\\
+    Las guías prácticas y ejemplos numéricos se encuentran vinculados al repositorio oficial:\\
+    \href{\githubfileurl{}}{\texttt{https://github.com/\githubuser/\githubrepo}}\\[1em]
+    Compilado con Lua\LaTeX{} (clase \texttt{memoir}) y tipografía Noto.\\
+    Buenos Aires, República Argentina.
+\end{flushleft}
+\clearpage
+
+% Prefacio
+\chapter*{Prefacio}
+\addcontentsline{toc}{chapter}{Prefacio}
+
+Este volumen reúne los desarrollos teóricos formales correspondientes a la \textbf{Unidad 0} y la \textbf{Unidad 1} de la asignatura \textbf{25.26 Transmisión de la Información} del Instituto Tecnológico de Buenos Aires (ITBA). El enfoque articula el rigor matemático del análisis de señales y sistemas con la experimentación numérica en Python a través de cuadernos interactivos en \textbf{Google Colab}.
+
+\section*{Organización del contenido}
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Parte I Unidad 0 (Modelo General e Interfaces Biológicas):} Presenta el modelo canónico de Claude Shannon (1948), el teorema de separación de fuente y canal, y la caracterización cuantitativa de los transductores biológicos humanos (sistema auditivo, producción de voz y sistema visual), justificando estándares clásicos como el canal telefónico ITU-T G.712 (300--3400\,Hz) y los requisitos de linealidad de fase en video.
+    \item \textbf{Parte II Unidad 1 (Análisis Espectral y Ancho de Banda):} Desarrolla la Transformada Continua de Fourier (CFT), las propiedades de simetría, el Teorema de Parseval y la Densidad Espectral de Energía (ESD), la respuesta de sistemas LTI, la reciprocidad tiempo-frecuencia de Gabor-Heisenberg, la Densidad Espectral de Potencia (PSD) vía el Teorema de Wiener-Khinchin, la estimación espectral discreta (DFT/FFT, fuga espectral y ventaneo) y las métricas operativas de ancho de banda en ingeniería.
+    \item \textbf{Práctica Computacional:} Cada parte enlaza directamente con los cuadernos de ejemplos resueltos, guías de ejercicios propuestos y trabajos prácticos de laboratorio alojados en el repositorio \href{\githubfileurl{}}{\texttt{porrale/itba-tx-info}}.
+\end{itemize}
+
+% Índices Generales
+\clearpage
+\tableofcontents*
+\clearpage
+\listoffigures*
+\clearpage
+\listoftables*
+
+%% -------------------------------------------------------------------------
+%% MAINMATTER: Partes y Capítulos del Libro (Numeración Arábiga)
+%% -------------------------------------------------------------------------
+\cleardoublepage{}
+\mainmatter{}
+
+% =========================================================================
+% PARTE I: UNIDAD 0
+% =========================================================================
+\part{Fundamentos e Interfaces Biológicas (Unidad 0)}
+
+\chapter{Modelo General de Comunicación e Interfaces Biológicas}\label{cap:unidad0}
+
+El estudio de los sistemas de telecomunicaciones parte de dos pilares complementarios: la abstracción matemática del enlace propuesta por Claude E. Shannon en 1948 y la caracterización física de los sentidos humanos que operan como fuentes y destinatarios últimos de la información acústica y visual.
+
+\section{El Modelo General de Comunicación de Shannon (1948)}\label{sec:shannon_modelo}
+
+En su obra fundacional \textit{A Mathematical Theory of Communication}, Claude E. Shannon formuló el problema fundamental de la comunicación como el de reproducir en un punto de destino, de manera exacta o aproximada, un mensaje seleccionado en otro punto de origen. Todo enlace físico, con independencia de su tecnología o medio de propagación, queda representado por el diagrama en bloques de la \cref{fig:shannon_model}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.85cm and 0.65cm,
+        block/.style={
+            rectangle, draw=itbadark, fill=backcolour, line width=0.9pt,
+            rounded corners=2pt, minimum width=2.05cm, minimum height=1.05cm,
+            align=center, font=\sffamily\footnotesize\bfseries, text=itbadark
+        },
+        noise/.style={
+            rectangle, draw=itbablue, fill=itbablue!10, line width=0.9pt,
+            rounded corners=2pt, minimum width=2.2cm, minimum height=0.85cm,
+            align=center, font=\sffamily\footnotesize\bfseries, text=itbablue
+        },
+        sum/.style={
+            circle, draw=itbadark, fill=white, line width=0.9pt, inner sep=1.5pt,
+            font=\sffamily\small\bfseries
+        },
+        arrow/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, color=itbadark}
+    ]
+        \node[block] (src) {Fuente de\\Información};
+        \node[block, right=of src] (tx) {Transmisor\\(Tx)};
+        \node[block, right=of tx] (ch) {Canal\\Físico};
+        \node[sum, right=0.55cm of ch] (add) {$+$};
+        \node[block, right=0.55cm of add] (rx) {Receptor\\(Rx)};
+        \node[block, right=of rx] (dst) {Destinatario};
+        \node[noise, below=0.85cm of add] (ns) {Fuente de Ruido\\$n(t)$};
+
+        \draw[arrow] (src) -- node[above, font=\scriptsize\sffamily]{$m(t)$} (tx);
+        \draw[arrow] (tx) -- node[above, font=\scriptsize\sffamily]{$s(t)$} (ch);
+        \draw[arrow] (ch) -- (add);
+        \draw[arrow] (ns) -- (add);
+        \draw[arrow] (add) -- node[above, font=\scriptsize\sffamily]{$r(t)$} (rx);
+        \draw[arrow] (rx) -- node[above, font=\scriptsize\sffamily]{$\hat{m}(t)$} (dst);
+    \end{tikzpicture}
+    \caption{Modelo canónico de un sistema de comunicación según Claude E. Shannon (1948).}\label{fig:shannon_model}
+\end{figure}
+
+Cada bloque funcional cumple un rol específico dentro de la cadena de transmisión:
+\begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Fuente de Información:} Genera el mensaje original $m(t)$, ya sea de naturaleza continua o analógica (presión acústica de voz, luminancia en video) o discreta (secuencias alfanuméricas o binarias).
+    \item \textbf{Transmisor (Tx):} Acondiciona, codifica y modula el mensaje para producir una señal física $s(t)$ compatible con las características espectrales e impedancias del medio de transmisión.
+    \item \textbf{Canal de Transmisión:} Medio físico que vincula al transmisor con el receptor (pares trenzados de cobre, cable coaxial, fibra óptica o espacio libre radioeléctrico). Introduce atenuación, retardo y distorsión lineal o no lineal.
+    \item \textbf{Fuente de Ruido:} Modela las perturbaciones aleatorias e inevitables $n(t)$ superpuestas a la señal útil (agitación térmica de Johnson-Nyquist, ruido cuántico e interferencias externas). A diferencia de la distorsión determinística, el ruido es un proceso estocástico que impone un límite fundamental a la fidelidad de recuperación.
+    \item \textbf{Receptor (Rx):} Extrae, amplifica, demodula y decodifica la señal recibida $r(t)$ para construir una estimación óptima $\hat{m}(t)$ del mensaje emitido.
+    \item \textbf{Destinatario:} El usuario humano o sistema final al que se destina la información.
+\end{enumerate}
+
+\begin{theorem}[Principio de Separación de Fuente y Canal]\label{thm:separacion_shannon}
+    El diseño de un sistema de comunicación digital óptimo puede descomponerse, sin pérdida de capacidad ni eficiencia asintótica, en dos etapas independientes:
+    \begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+        \item \textbf{Codificación de Fuente:} Elimina la redundancia estadística del mensaje original para comprimir la tasa de transmisión hacia el límite inferior dado por la entropía de la fuente $H(X)$.
+        \item \textbf{Codificación de Canal:} Reintroduce redundancia matemática estructurada (bits de paridad, códigos de bloque, convolucionales o LDPC) sobre la secuencia comprimida para protegerla frente a los errores inducidos por el ruido del canal, siempre que la tasa de información permanezca por debajo de la capacidad de canal $C$.
+    \end{enumerate}
+\end{theorem}
+
+\section{La Interfaz Auditiva Humana: Fisiología y Psicoacústica}\label{sec:interfaz_auditiva}
+
+Cuando el destinatario final es el ser humano, las especificaciones de ancho de banda, relación señal a ruido y tolerancia a la distorsión quedan gobernadas por las propiedades fisiológicas y perceptuales de nuestros órganos sensoriales.
+
+\subsection{Mecánica Coclear y Análisis Tonotópico}
+
+El sistema auditivo opera como un transductor acústico-mecánico-eléctrico dividido en tres regiones:
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Oído externo y medio:} El pabellón auricular y el conducto auditivo canalizan las variaciones de presión sonora hacia el tímpano. La cadena osicular (martillo, yunque y estribo) realiza una adaptación mecánica de impedancias entre el aire exterior y el fluido perilinfático del oído interno.
+    \item \textbf{Oído interno (Cóclea):} En su interior se encuentra la membrana basilar y el órgano de Corti, compuesto por miles de células ciliadas conectadas a unas $30\,000$ a $40\,000$ terminaciones del nervio auditivo. La membrana basilar varía continuamente en rigidez y anchura: es estrecha y rígida en la base (resonando ante altas frecuencias cercanas a $20\text{ kHz}$), y más ancha y flexible en el ápice o \textit{helicotrema} (respondiendo a frecuencias graves de hasta $20\text{ Hz}$). Esta geometría convierte a la cóclea en un analizador espectral biológico de filtros pasabanda en paralelo, propiedad conocida como \textbf{tonotopía}.
+\end{itemize}
+
+\subsection{Parámetros Cuantitativos y Curvas de Sensibilidad}
+
+La sensibilidad del oído humano no es uniforme en frecuencia: alcanza su umbral mínimo alrededor de $1\text{ kHz}$ a $4\text{ kHz}$ (máxima sensibilidad cerca de $2\text{ a }4\text{ kHz}$) y decae marcadamente hacia los extremos graves y agudos, tal como describen las curvas isofónicas de Fletcher-Munson. La \cref{tab:parametros_oido} resume las métricas clave de la audición humana.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Parámetros cuantitativos del sistema auditivo humano y su impacto en ingeniería.}\label{tab:parametros_oido}
+    \small
+    \begin{tabularx}{\textwidth}{l p{3.8cm} X}
+        \toprule
+        \textbf{Parámetro} & \textbf{Valor / Rango Típico} & \textbf{Implicancia en Telecomunicaciones} \\
+        \midrule
+        Banda audible & $20\text{ Hz}$ a $20\text{ kHz}$ & Define la frecuencia de muestreo en audio Hi-Fi ($f_s = 44.1\text{ o }48\text{ kHz}$). \\
+        \addlinespace
+        Zona de máxima sensibilidad & $1\text{ kHz}$ a $4\text{ kHz}$ & Coincide con la región principal de inteligibilidad del habla. \\
+        \addlinespace
+        Rango dinámico & $0\text{ dB SPL}$ a $120\text{ dB SPL}$ & Requiere al menos $16\text{ bits}$ en PCM lineal o compansión logarítmica en telefonía. \\
+        \addlinespace
+        Resolución de intensidad & $\approx 1\text{ dB}$ & Fija el paso mínimo de cuantificación no uniforme. \\
+        \addlinespace
+        Resolución temporal / repolarización & $2\text{ ms}$ a $5\text{ ms}$ & Integración de potencia sonora en ventanas breves ($\approx 400\text{--}500\text{ disparos/s}$). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{remark}[Ley Acústica de Ohm-Helmholtz]
+    El oído humano actúa fundamentalmente como un detector de potencia espectral: discrimina con gran precisión las variaciones en el espectro de magnitud $\abs{W(f)}$, pero resulta prácticamente insensible a las variaciones relativas de fase $\theta(f)$ entre armónicos estacionarios (dado que los errores de retardo típicos de filtros de audio, del orden de microsegundos o milisegundos, son despreciables frente a la duración de una sílaba hablada, de $10\text{ a }100\text{ ms}$). Por ello, los sistemas de audio priorizan una respuesta en magnitud plana por sobre la linealidad estricta de fase.
+\end{remark}
+
+\section{Producción de Voz y el Estándar Telefónico ITU-T G.712}\label{sec:voz_telefonia}
+
+La voz humana puede modelarse mediante un esquema acústico \textbf{fuente-filtro}:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Excitación glótica:} El flujo de aire proveniente de los pulmones hace vibrar las cuerdas vocales, generando un tren periódico de pulsos con frecuencia fundamental $F_0$ (aproximadamente $100\text{--}150\text{ Hz}$, media $120\text{ Hz}$, en hombres adultos; $180\text{--}250\text{ Hz}$ en mujeres; y superior a $300\text{ Hz}$ en niños).
+    \item \textbf{Filtro del tracto vocal:} Las cavidades faríngea, oral y nasal actúan como un filtro resonante variable que moldea la envolvente espectral, reforzando bandas estrechas de armónicos denominadas \textbf{formantes} ($F_1, F_2, F_3$). Los dos primeros formantes ($F_1$ entre $300\text{ Hz}$ y $900\text{ Hz}$, y $F_2$ entre $800\text{ Hz}$ y $2600\text{ Hz}$) determinan la identidad fonética de las vocales e inteligibilidad del habla.
+\end{enumerate}
+
+Sobre esta base fisiológica, la Unión Internacional de Telecomunicaciones (Recomendación \textbf{ITU-T G.712}) fijó la banda pasante del canal telefónico comercial entre \textbf{$300\text{ Hz}$ y $3400\text{ Hz}$} (ancho de banda útil de $3.1\text{ kHz}$, espaciado en canales de $4\text{ kHz}$ con bandas de guarda y muestreado a $f_s = 8\text{ kHz}$ en telefonía digital PCM):
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Frecuencia de corte inferior ($300\text{ Hz}$):} Atenúa la frecuencia fundamental física $F_0$ y reduce el zumbido de red eléctrica ($50/60\text{ Hz}$). No obstante, el oyente sigue percibiendo el tono grave de la voz gracias al fenómeno psicoacústico del \textbf{residuo} (fundamental virtual), por el cual la corteza auditiva infiere $F_0$ a partir del espaciado uniforme $\Delta f = F_0$ entre los armónicos superiores que sí atraviesan el canal.
+    \item \textbf{Frecuencia de corte superior ($3400\text{ Hz}$):} Conserva íntegramente los formantes $F_1$ y $F_2$, garantizando alta inteligibilidad y reconocimiento básico del locutor con un mínimo consumo de espectro.
+\end{itemize}
+
+\section{La Interfaz Visual Humana: Fotometría, Video y Sensibilidad a la Fase}\label{sec:interfaz_visual}
+
+El ojo humano percibe radiación electromagnética dentro del espectro visible ($380\text{ nm}$ a $750\text{ nm}$) proyectada sobre la retina mediante dos tipos de fotorreceptores especializados:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Conos ($\approx 6\text{ a }7\text{ millones}$):} Concentrados en la \textit{fóvea centralis}. Existen tres poblaciones sintonizadas al rojo, verde y azul (longitudes de onda pico cercanas a $564\text{--}570\text{ nm}$, $534\text{--}535\text{ nm}$ y $420\text{--}445\text{ nm}$), lo que fundamenta la síntesis aditiva RGB en televisión y pantallas. Cada cono mantiene una conexión casi individual hacia el nervio óptico, otorgando visión cromática diurna (fotópica) y máxima agudeza espacial.
+    \item \textbf{Bastones ($\approx 100\text{ a }120\text{ millones}$):} Distribuidos en la retina periférica. Convergen en grupos sobre neuronas ganglionares comunes, lo que brinda altísima sensibilidad en baja iluminación (visión nocturna o escotópica acromática) a costa de menor resolución espacial.
+\end{itemize}
+
+Las propiedades perceptuales de la visión imponen restricciones severas en la transmisión de imágenes y televisión:
+\begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Agudeza espacial:} El poder separador angular del ojo humano estándar es de aproximadamente $1\text{ minuto de arco}$ ($1/60^\circ$), parámetro que determina la densidad de líneas o píxeles necesaria en función de la distancia de observación.
+    \item \textbf{Persistencia retiniana y cadencia de cuadros:} Los fotopigmentos retienen el estímulo luminoso entre $40\text{ ms}$ y $100\text{ ms}$. Para percibir movimiento continuo sin parpadeo (\textit{flicker}), los sistemas de televisión históricos adoptaron tasas de refresco vertical de $50\text{ Hz}$ (norma PAL, ligada a la red eléctrica de $50\text{ Hz}$) y $59.94\text{--}60\text{ Hz}$ (norma NTSC), empleando además barrido entrelazado y compresión de crominancia ($m_I, m_Q$) respecto a la luminancia ($m_Y$) aprovechando la menor resolución espacial cromática del ojo.
+    \item \textbf{Sensibilidad crítica a la distorsión de fase:} En oposición directa al oído humano, el sistema visual es \textbf{extremadamente sensible a la respuesta de fase del canal}. Un retardo de grupo no constante $\tau_g(f)$ desplaza de forma desigual las componentes espaciales que conforman los bordes abruptos de los objetos, generando imágenes borrosas, halos y dobles contornos (\textit{ghosting}). Por consiguiente, todo canal o filtro destinado a señales de video analógico o pulsos digitales de alta velocidad debe garantizar una fase lineal dentro de su banda pasante.
+\end{enumerate}
+
+\section{Práctica Computacional de la Unidad 0 en Google Colab}\label{sec:colab_u0}
+
+\begin{colabbox}{Cuadernos Interactivos Unidad 0 (GitHub $\rightarrow$ Google Colab)}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+    \item \textbf{Ejemplos Resueltos (Adquisición, Voz y Espectrogramas):} \\
+    \href{\colaburl{unidad-00/clase01-ejemplos-resueltos.ipynb}}{\texttt{Abrir en Google Colab: unidad-00/clase01-ejemplos-resueltos.ipynb}} \\
+    \textit{Contenido:} Análisis temporal y espectrograma de señales acústicas con \texttt{scipy.signal} y \texttt{librosa}; verificación auditiva del filtrado telefónico ($300\text{--}3400\text{ Hz}$) y efecto del residuo armónico.
+    \item \textbf{Guía de Ejercicios a Resolver:} \\
+    \href{\colaburl{unidad-00/clase01-ejercicios-propuestos.ipynb}}{\texttt{Abrir en Google Colab: unidad-00/clase01-ejercicios-propuestos.ipynb}} \\
+    \textit{Contenido:} Modelado del canal telefónico G.712, cálculo de rango dinámico en bits y análisis del impacto de la distorsión de fase sobre pulsos e imágenes sintéticas.
+\end{itemize}
+\end{colabbox}
+
+
+% =========================================================================
+% PARTE II: UNIDAD 1
+% =========================================================================
+\part{Análisis Espectral y Transformada de Fourier (Unidad 1)}
+
+\chapter{Transformada Continua de Fourier y Teoremas Fundamentales}\label{cap:fourier_cft}
+
+Mientras que las señales eléctricas reales se miden como funciones del tiempo $w(t)$, el diseño de filtros, canales selectivos, amplificadores y moduladores se realiza de manera natural en el dominio de la frecuencia. La herramienta matemática que establece una correspondencia biunívoca entre ambos dominios es la \textbf{Transformada Continua de Fourier (CFT)}.
+
+\section{Definición en Frecuencia Física y Angular}\label{sec:cft_def}
+
+\begin{definition}[Transformada Continua de Fourier]\label{def:cft}
+    Sea $w(t)$ una señal continua determinística y aperiódica. Su transformada directa (espectro complejo de frecuencias) $W(f)$ y su transformada inversa (integral de síntesis) se definen en términos de la frecuencia física $f$ [Hz] como:
+    \begin{align}
+        \label{eq:cft_dir}
+        W(f) &= \mathcal{F}\{w(t)\} = \int_{-\infty}^{\infty} w(t) e^{-j 2\pi f t} \diff t, \\
+        \label{eq:cft_inv}
+        w(t) &= \mathcal{F}^{-1}\{W(f)\} = \int_{-\infty}^{\infty} W(f) e^{j 2\pi f t} \diff f.
+    \end{align}
+    En función de la frecuencia angular $\omega = 2\pi f$ [rad/s], el par equivalente incorpora el factor $1/(2\pi)$ en la síntesis:
+    \begin{align}
+        \label{eq:cft_omega}
+        W(\omega) = \int_{-\infty}^{\infty} w(t) e^{-j\omega t} \diff t \quad \Longleftrightarrow \quad w(t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} W(\omega) e^{j\omega t} \diff \omega.
+    \end{align}
+\end{definition}
+
+Para garantizar la existencia clásica de la integral \eqref{eq:cft_dir}, es suficiente que $w(t)$ satisfaga las \textbf{condiciones de Dirichlet}:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+    \item Ser absolutamente integrable en todo $\R$: $\int_{-\infty}^{\infty} \abs{w(t)} \diff t < \infty$.
+    \item Poseer un número finito de máximos y mínimos relativos en cualquier intervalo acotado.
+    \item Presentar un número finito de discontinuidades finitas en cualquier intervalo acotado (en cada salto, \eqref{eq:cft_inv} converge al promedio de los límites laterales).
+\end{enumerate}
+Las señales de potencia eterna (como una constante o una senoide pura) no son absolutamente integrables, pero admiten transformada en el sentido de las distribuciones mediante impulsos delta de Dirac $\delta(f)$.
+
+\section{Simetría Hermítica para Señales Reales}\label{sec:simetria_hermitica}
+
+\begin{proposition}[Simetría Hermítica]\label{prop:hermitica}
+    Si $w(t) \in \R$ para todo $t \in \R$, su espectro complejo $W(f) = \abs{W(f)}e^{j\theta(f)} = \operatorname{Re}\{W(f)\} + j\operatorname{Im}\{W(f)\}$ satisface la condición de simetría hermítica:
+    \begin{align}
+        \label{eq:hermitica}
+        W(-f) = W^*(f),
+    \end{align}
+    de donde se desprenden cuatro identidades estructurales:
+    \begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+        \item \textbf{Magnitud par:} $\abs{W(-f)} = \abs{W(f)}$.
+        \item \textbf{Fase impar:} $\theta(-f) = -\theta(f)$.
+        \item \textbf{Parte real par:} $\operatorname{Re}\{W(-f)\} = \operatorname{Re}\{W(f)\}$.
+        \item \textbf{Parte imaginaria impar:} $\operatorname{Im}\{W(-f)\} = -\operatorname{Im}\{W(f)\}$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    Evaluando\eqref{eq:cft_dir} en $-f$ y usando $w^*(t) = w(t)$ por ser real:
+    \[
+        W(-f) = \int_{-\infty}^{\infty} w(t) e^{j 2\pi f t} \diff t = \left( \int_{-\infty}^{\infty} w(t) e^{-j 2\pi f t} \diff t \right)^* = W^*(f). \qedhere
+    \]
+\end{proof}
+
+Esta simetría justifica que los analizadores de espectro físicos exhiban únicamente el semieje positivo $f \ge 0$, dado que las frecuencias negativas contienen información redundante conjugada necesaria únicamente para preservar la ortogonalidad de la base exponencial compleja.
+
+\section{Teoremas Fundamentales en Ingeniería de Comunicaciones}\label{sec:teoremas_fourier}
+
+\subsection{Teorema de Parseval y Densidad Espectral de Energía (ESD)}
+
+\begin{theorem}[Parseval / Rayleigh]\label{thm:parseval}
+    Para toda señal de energía finita $w(t)$ con transformada $W(f)$, la energía total normalizada $E$ (disipada sobre una carga resistiva de $1\ \Omega$) es invariante entre los dominios del tiempo y de la frecuencia:
+    \begin{align}
+        \label{eq:parseval}
+        E = \int_{-\infty}^{\infty} \abs{w(t)}^2 \diff t = \int_{-\infty}^{\infty} \abs{W(f)}^2 \diff f \quad [\text{Joules}].
+    \end{align}
+\end{theorem}
+
+\begin{definition}[Densidad Espectral de Energía (ESD)]\label{def:esd}
+    Se denomina Densidad Espectral de Energía de $w(t)$ a la función real no negativa:
+    \begin{align}
+        \label{eq:esd}
+        \Psi_w(f) = \abs{W(f)}^2 \quad [\text{Joules/Hz}].
+    \end{align}
+    Para una señal real, la energía contenida en una banda de frecuencias positivas $[f_1, f_2]$ se obtiene integrando sobre ambas bandas laterales simétricas: $E_{[f_1, f_2]} = 2\int_{f_1}^{f_2} \Psi_w(f)\diff f$.
+\end{definition}
+
+\subsection{Convolución Temporal, Sistemas LTI y Transmisión sin Distorsión}
+
+Si una señal $x(t)$ excita a un sistema lineal e invariante en el tiempo (LTI) de respuesta al impulso $h(t)$, la salida $y(t)$ dada por la integral de convolución se convierte en un producto algebraico en frecuencia:
+\begin{align}
+    \label{eq:convolucion}
+    y(t) = x(t) * h(t) = \int_{-\infty}^{\infty} x(\tau) h(t - \tau) \diff \tau \quad \Longleftrightarrow \quad Y(f) = X(f) \cdot H(f),
+\end{align}
+donde $H(f) = \mathcal{F}\{h(t)\} = \abs{H(f)} e^{j\theta_H(f)}$ es la \textbf{función de transferencia} del canal o filtro. En consecuencia, la ESD de salida resulta $\Psi_y(f) = \abs{H(f)}^2 \Psi_x(f)$.
+
+\begin{definition}[Condición de Transmisión sin Distorsión]
+    Un canal LTI transmite una señal sin distorsión si la salida es una réplica escalada y retardada de la entrada, $y(t) = K\,x(t - t_0)$. Aplicando la propiedad de traslación temporal, dentro de la banda útil de la señal debe cumplirse simultáneamente:
+    \begin{align}
+        \label{eq:sin_distorsion}
+        \abs{H(f)} = K \quad (\text{magnitud plana}) \qquad \text{y} \qquad \theta_H(f) = -2\pi f t_0 \quad (\text{fase lineal}).
+    \end{align}
+\end{definition}
+
+El incumplimiento de la primera condición produce \textit{distorsión de amplitud}; el desvío respecto de la fase lineal introduce \textit{distorsión de fase}, cuantificada mediante el \textbf{retardo de grupo} $\tau_g(f) = -\frac{1}{2\pi}\frac{\diff \theta_H(f)}{\diff f}$ (que debe permanecer constante en toda la banda de paso).
+
+\subsection{Escalamiento Temporal e Incertidumbre de Gabor-Heisenberg}
+
+Comprimir o dilatar una forma de onda en el tiempo por un escalar $a \neq 0$ produce el efecto inverso en frecuencia:
+\begin{align}
+    \label{eq:escalamiento}
+    w(at) \quad \Longleftrightarrow \quad \frac{1}{\abs{a}} W\left(\frac{f}{a}\right).
+\end{align}
+En términos de transmisión digital, reducir la duración del pulso para aumentar la velocidad binaria ($a > 1$) expande inevitablemente el ancho de banda ocupado en la misma proporción.
+
+\begin{theorem}[Principio de Incertidumbre de Gabor-Heisenberg]
+    \label{thm:gabor}
+    Ninguna señal no nula puede concentrarse arbitrariamente de manera simultánea en tiempo y en frecuencia. Si se miden la duración efectiva $\Delta t$ y el ancho de banda efectivo $\Delta f$ mediante sus desviaciones estándar normalizadas por energía, se verifica:
+    \begin{align}
+        \label{eq:gabor}
+        \Delta t \cdot \Delta f \ge \frac{1}{4\pi},
+    \end{align}
+    alcanzándose la igualdad estricta únicamente para pulsos de envolvente gaussiana.
+\end{theorem}
+
+\subsection{Modulación y Desplazamiento Espectral}
+
+La multiplicación de una señal de banda base $w(t)$ por una exponencial compleja o por una portadora sinusoidal de frecuencia $f_c$ traslada su espectro hacia $\pm f_c$, mecanismo central de las modulaciones analógicas y digitales pasabanda:
+\begin{align}
+    \label{eq:modulacion}
+    w(t) e^{j 2\pi f_c t} \Longleftrightarrow W(f - f_c), \qquad
+    w(t) \cos(2\pi f_c t) \Longleftrightarrow \frac{1}{2}\left[W(f - f_c) + W(f + f_c)\right].
+\end{align}
+
+\section{Pares Fundamentales de Transformadas en Telecomunicaciones}
+\label{sec:pares_clave}
+
+\subsection{Pulso Rectangular y Función Sinc}
+
+\begin{example}[Par Pulso Rectangular -- Sinc y Nulos Espectrales]
+    \label{ex:rect_sinc}
+    Considérese el pulso rectangular de amplitud unitaria y duración $T$ centrado en el origen, $\rect(t/T) = 1$ para $\abs{t} \le T/2$ y $0$ para $\abs{t} > T/2$. Su transformada directa es:
+    \begin{align}
+        \label{eq:rect_sinc}
+        W(f) = \int_{-T/2}^{T/2} e^{-j 2\pi f t} \diff t = T\,\frac{\sin(\pi f T)}{\pi f T} = T\,\sinc(fT).
+    \end{align}
+    Sus rasgos principales (ilustrados en la \cref{fig:rect_sinc}) son:
+    \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+        \item \textbf{Valor en el origen:} $W(0) = T$ (área del pulso temporal).
+        \item \textbf{Nulos espectrales:} Ocurren cuando $\sin(\pi f T) = 0$ con $f \neq 0$, es decir, en $f_k = k/T$ para $k = \pm 1, \pm 2, \dots$
+        \item \textbf{Lóbulo principal:} En frecuencias positivas, el primer cruce por cero fija el ancho de banda nulo a nulo $B_{\text{nulo}} = 1/T$ ($2/T$ bilateral), concentrando el \textbf{90.3\%} de la energía total del pulso.
+    \end{itemize}
+\end{example}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{/workspace/scratch/fig_unidad1_sinc.png}
+    \caption{Par fundamental pulso rectangular $\rect(t/T)$ y su espectro normalizado $\abs{W(f)}/T$, señalando los nulos en $k/T$, el nivel de $-3\text{ dB}$ y el lóbulo principal.}
+    \label{fig:rect_sinc}
+\end{figure}
+
+\subsection{Impulso de Dirac, Tonos Puros y Trenes Periódicos}
+
+Mediante distribuciones generalizadas se obtienen los pares básicos de señales ideales y periódicas:
+\begin{align}
+    \delta(t) &\Longleftrightarrow 1, \qquad
+    1 \Longleftrightarrow \delta(f), \\
+    \cos(2\pi f_0 t) &\Longleftrightarrow \frac{1}{2}\left[\delta(f - f_0) + \delta(f + f_0)\right], \\
+    \sum_{n=-\infty}^{\infty} \delta(t - n T_s) &\Longleftrightarrow f_s \sum_{k=-\infty}^{\infty} \delta(f - k f_s), \qquad f_s = \frac{1}{T_s}.
+\end{align}
+Asimismo, toda señal periódica $w_p(t)$ de período $T_0 = 1/f_0$ admite desarrollo en Serie Exponencial de Fourier $w_p(t) = \sum_{n=-\infty}^{\infty} c_n e^{j 2\pi n f_0 t}$, cuyo espectro continuo es un peine de impulsos discretos ponderados por los coeficientes $c_n$:
+\begin{align}
+    W_p(f) = \sum_{n=-\infty}^{\infty} c_n \, \delta(f - n f_0).
+\end{align}
+
+
+\chapter{Densidad Espectral de Potencia, Análisis Discreto y Ancho de Banda}
+\label{cap:psd_dft_bw}
+
+Las señales reales portadoras de información continua, las ondas moduladas permanentes y los procesos aleatorios de ruido no poseen energía finita. Para caracterizar su distribución frecuencial se introduce la Densidad Espectral de Potencia (PSD) y su vínculo con la autocorrelación temporal.
+
+\section{Señales de Energía vs. Señales de Potencia}
+\label{sec:energia_vs_potencia}
+
+\begin{definition}[Clasificación Energética de Señales]
+    \label{def:energia_potencia}
+    Normalizando la impedancia de carga a $1\ \Omega$:
+    \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+        \item \textbf{Señal de Energía:} Cumple $0 < E = \int_{-\infty}^{\infty} \abs{x(t)}^2 \diff t < \infty$, lo que implica potencia media temporal nula ($P = 0$). Modela pulsos aislados, transitorios y símbolos individuales.
+        \item \textbf{Señal de Potencia:} Su energía total diverge ($E \to \infty$), pero su potencia media temporal converge a un valor finito positivo:
+        \begin{align}
+            \label{eq:potencia_media}
+            P = \lim_{T \to \infty} \frac{1}{T} \int_{-T/2}^{T/2} \abs{x(t)}^2 \diff t, \qquad 0 < P < \infty.
+        \end{align}
+        Si $x(t)$ es periódica de período $T_0$, la potencia se evalúa sobre un único período: $P = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} \abs{x(t)}^2 \diff t$. Pertenecen a esta clase las portadoras sinusoidales y los procesos estocásticos estacionarios en sentido amplio (WSS).
+    \end{itemize}
+\end{definition}
+
+\section{Autocorrelación y Teorema de Wiener-Khinchin}
+\label{sec:wiener_khinchin}
+
+Para una señal de potencia truncada $x_T(t)$ en $[-T/2, T/2]$ con transformada $X_T(f)$, la \textbf{Densidad Espectral de Potencia (PSD)} se define como:
+\begin{align}
+    \label{eq:psd_def}
+    S_x(f) = \lim_{T \to \infty} \frac{1}{T} \E\left[\abs{X_T(f)}^2\right] \quad [\text{Watts/Hz}].
+\end{align}
+Por su parte, la \textbf{función de autocorrelación} $R_x(\tau)$ cuantifica la semejanza temporal de la señal consigo misma desplazada un retardo $\tau$:
+\begin{align}
+    \label{eq:autocorr}
+    R_x(\tau) = \lim_{T \to \infty} \frac{1}{T} \int_{-T/2}^{T/2} x(t) x^*(t - \tau) \diff t \qquad \big(\text{o } R_x(\tau) = \E[x(t)x^*(t - \tau)] \text{ en procesos WSS}\big).
+\end{align}
+
+\begin{theorem}[Wiener-Khinchin]
+    \label{thm:wiener_khinchin}
+    Para toda señal de potencia o proceso estocástico estacionario en sentido amplio (WSS), la Densidad Espectral de Potencia $S_x(f)$ y la función de autocorrelación $R_x(\tau)$ constituyen un par de Transformadas de Fourier:
+    \begin{align}
+        \label{eq:wiener_khinchin}
+        S_x(f) = \mathcal{F}\{R_x(\tau)\} = \int_{-\infty}^{\infty} R_x(\tau) e^{-j 2\pi f \tau} \diff \tau \quad \Longleftrightarrow \quad R_x(\tau) = \int_{-\infty}^{\infty} S_x(f) e^{j 2\pi f \tau} \diff f.
+    \end{align}
+\end{theorem}
+
+De este teorema se deducen propiedades operativas esenciales:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{No negatividad y paridad:} $S_x(f) \ge 0$ para todo $f$; además, para señales reales, $R_x(-\tau) = R_x(\tau)$ y $S_x(-f) = S_x(f)$.
+    \item \textbf{Potencia media total:} Evaluando la inversa en $\tau = 0$ se obtiene:
+    \begin{align}
+        \label{eq:potencia_psd}
+        P = R_x(0) = \E\left[\abs{x(t)}^2\right] = \int_{-\infty}^{\infty} S_x(f) \diff f.
+    \end{align}
+    \item \textbf{Filtrado en sistemas LTI:} Al atravesar un sistema con función de transferencia $H(f)$, la PSD de salida cumple $S_y(f) = \abs{H(f)}^2 S_x(f)$.
+\end{enumerate}
+
+\section{Estimación Espectral Numérica: Periodograma vs. Welch}
+\label{sec:welch}
+
+Sobre un registro discreto finito de $N$ muestras tomadas a frecuencia $f_s$, el estimador directo conocido como \textbf{Periodograma clásico}:
+\begin{align}
+    \label{eq:periodograma}
+    \hat{S}_{\text{per}}(f) = \frac{1}{N f_s} \left\lvert \sum_{n=0}^{N-1} x[n] e^{-j 2\pi f n / f_s} \right\rvert^2
+\end{align}
+es asintóticamente insesgado, pero resulta estadísticamente \textbf{inconsistente}: su varianza no disminuye al incrementar el número total de muestras $N$. El \textbf{Método de Welch} resuelve esta limitación segmentando el registro en $K$ bloques de longitud $L$ con solapamiento típico del $50\%$, multiplicando cada bloque por una ventana suave (Hanning o Hamming) y promediando los periodogramas modificados. De este modo, la varianza del estimador se reduce aproximadamente en un factor $1/K$.
+
+\section{Análisis Espectral Discreto (DFT/FFT) y Ventaneo}
+\label{sec:dft_fft}
+
+En procesadores digitales de señales (DSP) y radios definidas por software (SDR), el análisis espectral se ejecuta sobre $N$ muestras $x[k] = x(k/f_s)$ mediante la \textbf{Transformada Discreta de Fourier (DFT)}:
+\begin{align}
+    \label{eq:dft}
+    X[n] = \sum_{k=0}^{N-1} x[k] e^{-j \frac{2\pi}{N} n k}, \qquad x[k] = \frac{1}{N} \sum_{n=0}^{N-1} X[n] e^{j \frac{2\pi}{N} n k}, \qquad n, k \in \{0, \dots, N-1\}.
+\end{align}
+El algoritmo \textbf{FFT de Cooley-Tukey} (cuando $N = 2^m$) reduce la complejidad computacional de $O(N^2)$ a $O(N \log_2 N)$ operaciones complejas.
+
+\subsection{Resolución Espectral y Fuga Espectral}
+
+El espaciado entre líneas discretas (\textit{bins}) de la DFT está gobernado exclusivamente por la duración total de observación $T_0 = N / f_s$:
+\begin{align}
+    \label{eq:resolucion_fft}
+    \Delta f = \frac{f_s}{N} = \frac{1}{T_0} \quad [\text{Hz}].
+\end{align}
+Añadir ceros al final del bloque (\textit{zero-padding}) interpola la malla frecuencial para mejorar la visualización, pero \textbf{no mejora la resolución física}, la cual exige incrementar $T_0 \ge 1/\delta f$ para separar dos tonos distantes $\delta f$.
+
+Por otro lado, truncar una señal continua a una ventana $T_0$ equivale a multiplicarla por $\rect(t/T_0)$, lo que en frecuencia convoluciona el espectro ideal con $\sinc(fT_0)$. Si un tono no completa un número entero de ciclos dentro de $T_0$, la discontinuidad en los extremos dispersa energía hacia los \textit{bins} adyacentes (\textbf{fuga espectral} o \textit{spectral leakage}). La aplicación de ventanas temporales suaves atenúa los lóbulos laterales a cambio de ensanchar el lóbulo principal (\cref{tab:ventanas} y \cref{fig:ventanas}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Compromiso entre atenuación de fuga espectral y resolución en ventanas clásicas.}
+    \label{tab:ventanas}
+    \small
+    \begin{tabularx}{\textwidth}{l c c X}
+        \toprule
+        \textbf{Ventana} & \textbf{1.\textsuperscript{er} Lóbulo Lateral} & \textbf{Lóbulo Principal} & \textbf{Uso Principal en Ingeniería} \\
+        \midrule
+        Rectangular & $-13\text{ dB}$ & $2 f_s / N$ & Máxima resolución; transitorios contenidos en $T_0$. \\
+        Hanning & $-31\text{ dB}$ & $4 f_s / N$ & Análisis espectral general, audio y método de Welch. \\
+        Hamming & $-42\text{ dB}$ & $4 f_s / N$ & Telefonía y análisis de voz en banda estrecha. \\
+        Blackman & $-58\text{ dB}$ & $6 f_s / N$ & Detección de tonos débiles junto a portadoras intensas. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{/workspace/scratch/fig_unidad1_ventanas.png}
+    \caption{Respuesta en magnitud normalizada (dB) de las ventanas Rectangular, Hanning, Hamming y Blackman para $N = 64$.}
+    \label{fig:ventanas}
+\end{figure}
+
+\section{Definiciones y Criterios de Ancho de Banda}
+\label{sec:ancho_banda}
+
+Dado que toda señal acotada en el tiempo posee un espectro de soporte infinito, en ingeniería de telecomunicaciones se emplean métricas operativas adaptadas a cada criterio de diseño o regulación (\cref{tab:ancho_banda}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Definiciones operativas de ancho de banda en sistemas de comunicación.}
+    \label{tab:ancho_banda}
+    \small
+    \begin{tabularx}{\textwidth}{l p{5.5cm} X}
+        \toprule
+        \textbf{Criterio} & \textbf{Definición Analítica ($f > 0$)} & \textbf{Aplicación Típica} \\
+        \midrule
+        \textbf{A 3 dB} (mitad de potencia) & $B_{3\text{dB}} = f_2 - f_1$ con $S_x(f) \ge \frac{1}{2} S_{\max}$. & Especificación de filtros, amplificadores RF y canales de audio. \\
+        \addlinespace
+        \textbf{Nulo a Nulo} & Ancho del lóbulo principal hasta el primer cero ($1/T_b$ banda base; $2/T_b$ BPSK). & Estimación rápida en modulaciones digitales binarias. \\
+        \addlinespace
+        \textbf{Espectro Acotado} ($-X$ dB) & Rango fuera del cual la PSD cae al menos $X\text{ dB}$ bajo el pico. & Máscaras espectrales e interferencia en canal adyacente (ACI). \\
+        \addlinespace
+        \textbf{Equivalente de Ruido} ($B_n$) & $\displaystyle B_n = \frac{1}{\abs{H(f_0)}^2}\int_0^\infty \abs{H(f)}^2 \diff f$. & Cálculo exacto de potencia de ruido blanco filtrado ($N = N_0 B_n$). \\
+        \addlinespace
+        \textbf{99\% de Potencia} (FCC) & Intervalo que contiene el $99\%$ de la potencia total ($\int S_x(f)\diff f = 0.99 P$). & Criterio regulatorio de ancho de banda ocupado (FCC / ENACOM). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{example}[Estimación de PSD por Welch y ancho de banda al 99\% en Python]
+    \label{ex:welch_bw99}
+    El fragmento de \cref{lst:welch_bw99} ilustra el cálculo numérico de la PSD mediante \texttt{scipy.signal.welch} y la obtención automatizada del ancho de banda ocupado al $99\%$.
+\end{example}
+
+\begin{lstlisting}[caption={Estimación espectral de Welch y cálculo de ancho de banda ocupado al 99\%.}, label={lst:welch_bw99}]
+import numpy as np
+from scipy.signal import welch
+
+def ancho_banda_99(x: np.ndarray, fs: float, nperseg: int = 1024) -> float:
+    f, psd = welch(x, fs=fs, window='hann', nperseg=nperseg, noverlap=nperseg//2)
+    pot_acum = np.cumsum(psd) / np.sum(psd)
+    f_inf = f[np.searchsorted(pot_acum, 0.005)]
+    f_sup = f[np.searchsorted(pot_acum, 0.995)]
+    return float(f_sup - f_inf)
+\end{lstlisting}
+
+\section{Práctica Computacional de la Unidad 1 en Google Colab}
+\label{sec:colab_u1}
+
+\begin{colabbox}{Cuadernos Interactivos -- Unidad 1 (GitHub $\rightarrow$ Google Colab)}
+\textbf{1. Transformada de Fourier, Parseval, DFT/FFT y Ventaneo:}
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Ejemplos Resueltos:} \\
+    \href{\colaburl{unidad-01/clase02-ejemplos-resueltos.ipynb}}{\texttt{Abrir en Google Colab: unidad-01/clase02-ejemplos-resueltos.ipynb}} \\
+    \textit{Contenido:} Verificación numérica del Teorema de Parseval, par pulso rectangular--sinc, contraste entre \textit{zero-padding} y resolución real $\Delta f = 1/T_0$, y comparación espectral de ventanas.
+    \item \textbf{Guía de Ejercicios a Resolver:} \\
+    \href{\colaburl{unidad-01/clase02-ejercicios-propuestos.ipynb}}{\texttt{Abrir en Google Colab: unidad-01/clase02-ejercicios-propuestos.ipynb}} \\
+    \textit{Contenido:} Discriminación de tonos cercanos bajo truncamiento temporal, filtrado ideal LTI en frecuencia y cálculo de energía en banda pasante.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{2. Densidad Espectral de Potencia (PSD), Wiener-Khinchin y Ancho de Banda:}
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Ejemplos Resueltos:} \\
+    \href{\colaburl{unidad-01/clase03-ejemplos-resueltos.ipynb}}{\texttt{Abrir en Google Colab: unidad-01/clase03-ejemplos-resueltos.ipynb}} \\
+    \textit{Contenido:} Señales de energía vs. potencia, reducción de varianza mediante Welch y algoritmo de medición de $B_{3\text{dB}}$, $B_{\text{nulo}}$ y $B_{99\%}$ (FCC).
+    \item \textbf{Guía de Ejercicios a Resolver:} \\
+    \href{\colaburl{unidad-01/clase03-ejercicios-propuestos.ipynb}}{\texttt{Abrir en Google Colab: unidad-01/clase03-ejercicios-propuestos.ipynb}} \\
+    \textit{Contenido:} Validación numérica del Teorema de Wiener-Khinchin mediante autocorrelación empírica, potencia en banda pasante y escalamiento espectral con la tasa de bits.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{3. Trabajo Práctico de Laboratorio N.\textsuperscript{o} 1 (TP 1):}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Guía de Laboratorio -- Análisis Espectral y Caracterización de Ruido:} \\
+    \href{\colaburl{laboratorios/tp01-analisis-espectral-ruido.ipynb}}{\texttt{Abrir en Google Colab: laboratorios/tp01-analisis-espectral-ruido.ipynb}}
+\end{itemize}
+\end{colabbox}
+
+
+%% -------------------------------------------------------------------------
+%% BACKMATTER: Apéndices y Referencias Bibliográficas
+%% -------------------------------------------------------------------------
+\backmatter
+\appendix
+
+\chapter{Formulario Resumen de Pares y Propiedades de Fourier}
+\label{ap:fourier_formulario}
+
+La \cref{tab:resumen_fourier} sintetiza las propiedades operativas y pares de transformadas de uso más frecuente en la resolución analítica de problemas de la Unidad 1.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Propiedades fundamentales y pares clásicos de la Transformada de Fourier.}
+    \label{tab:resumen_fourier}
+    \small
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Operación / Señal} & \textbf{Dominio Temporal $w(t)$} & \textbf{Dominio Frecuencial $W(f)$} \\
+        \midrule
+        Linealidad & $a_1 w_1(t) + a_2 w_2(t)$ & $a_1 W_1(f) + a_2 W_2(f)$ \\
+        Escalamiento temporal & $w(at)$ & $\frac{1}{\abs{a}} W(f/a)$ \\
+        Desplazamiento temporal & $w(t - t_0)$ & $W(f) e^{-j 2\pi f t_0}$ \\
+        Modulación exponencial & $w(t) e^{j 2\pi f_c t}$ & $W(f - f_c)$ \\
+        Modulación cosenoidal & $w(t) \cos(2\pi f_c t)$ & $\frac{1}{2}[W(f - f_c) + W(f + f_c)]$ \\
+        Derivación temporal & $\frac{\diff^n w(t)}{\diff t^n}$ & $(j 2\pi f)^n W(f)$ \\
+        Convolución temporal & $x(t) * h(t)$ & $X(f) \cdot H(f)$ \\
+        \midrule
+        Pulso rectangular & $\rect(t/T)$ & $T\,\sinc(fT)$ \\
+        Impulso de Dirac & $\delta(t)$ & $1$ \\
+        Constante unitaria & $1$ & $\delta(f)$ \\
+        Tono cosenoidal & $\cos(2\pi f_0 t)$ & $\frac{1}{2}[\delta(f - f_0) + \delta(f + f_0)]$ \\
+        Peine de Dirac & $\sum_{n=-\infty}^{\infty} \delta(t - n T_s)$ & $f_s \sum_{k=-\infty}^{\infty} \delta(f - k f_s)$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\chapter*{Bibliografía}
+\addcontentsline{toc}{chapter}{Bibliografía}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=5pt]
+    \item \textbf{Couch, León W. II.} \textit{Sistemas de Comunicación Digitales y Analógicos}. 7.\textsuperscript{a} ed. México D.F.: Pearson Educación, 2008.
+    \item \textbf{Lathi, B. P. y Ding, Zhi.} \textit{Modern Digital and Analog Communication Systems}. 4.\textsuperscript{a} ed. Nueva York: Oxford University Press, 2009.
+    \item \textbf{Carlson, A. Bruce y Crilly, Paul B.} \textit{Sistemas de Comunicación: Una introducción a las señales y el ruido en la transmisión eléctrica}. 5.\textsuperscript{a} ed. México: McGraw-Hill, 2010.
+    \item \textbf{Haykin, Simon.} \textit{Communication Systems}. 4.\textsuperscript{a} ed. Nueva York: John Wiley \& Sons, 2001.
+    \item \textbf{Proakis, John G. y Salehi, Masoud.} \textit{Communication Systems Engineering}. 2.\textsuperscript{a} ed. Upper Saddle River: Prentice Hall, 2002.
+    \item \textbf{Abramson, Norman.} \textit{Teoría de la Información y Codificación}. Madrid: Paraninfo, 1986.
+    \item \textbf{Shannon, Claude E.} ``A Mathematical Theory of Communication''. \textit{The Bell System Technical Journal}, vol. 27, pp. 379--423 y 623--656, 1948.
+\end{enumerate}
+
+\end{document}
