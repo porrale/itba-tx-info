@@ -1,0 +1,30 @@
+# Auxiliares de compilación LaTeX / LuaLaTeX
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+
+# Jupyter / Google Colab
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ESP-IDF (ESP32-S3)
+build/
+sdkconfig.old
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/

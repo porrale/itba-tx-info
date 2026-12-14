@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797040384.49326 "d:/ITBA/itba-tx-info/libro-u0-u1-transmision.tex" "libro-u0-u1-transmision.pdf" "libro-u0-u1-transmision" 1797040385.67028 2
+["pdflatex"] 1797042758.10865 "d:/ITBA/itba-tx-info/libro-u0-u1-transmision.tex" "libro-u0-u1-transmision.pdf" "libro-u0-u1-transmision" 1797042759.33708 2
   "c:/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1759241313 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1759240099 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "c:/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr9.tfm" 1759240099 1292 6b21b9c2c7bebb38aa2273f7ca0fb3af ""
@@ -31,9 +31,9 @@
   "c:/texlive/2025/texmf-dist/web2c/texmf.cnf" 1759238805 42213 4e2ca030e8e2640502016e9e45868dcb ""
   "c:/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1759245201 3629008 3288925b1ece4ab0a503cda1f9aab9c6 ""
   "c:/texlive/2025/texmf.cnf" 1759244933 713 e69b156964470283e0530f5060668171 ""
-  "d:/ITBA/itba-tx-info/libro-u0-u1-transmision.tex" 1797040380 56938 4953bbc3e5db183717a4aeae159b15e5 ""
-  "libro-u0-u1-transmision.aux" 1797040376 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
-  "libro-u0-u1-transmision.tex" 1797040380 56938 4953bbc3e5db183717a4aeae159b15e5 ""
+  "d:/ITBA/itba-tx-info/libro-u0-u1-transmision.tex" 1797042753 56935 656b53f1457d5d98bbf9c2a61873a1ee ""
+  "libro-u0-u1-transmision.aux" 1797042750 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "libro-u0-u1-transmision.tex" 1797042753 56935 656b53f1457d5d98bbf9c2a61873a1ee ""
   (generated)
   "libro-u0-u1-transmision.aux"
   "libro-u0-u1-transmision.log"

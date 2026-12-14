@@ -41,13 +41,13 @@
   >
 ]>
 <requests version="1.0">
-  <internal package="biblatex" priority="9" active="0">
+  <internal package="biblatex" priority="9" active="1">
     <generic>latex</generic>
     <provides type="dynamic">
-      <file>libro-u0-u1-transmision.bcf</file>
+      <file>libro-u0-u1-transmision-v2.bcf</file>
     </provides>
     <requires type="dynamic">
-      <file>libro-u0-u1-transmision.bbl</file>
+      <file>libro-u0-u1-transmision-v2.bbl</file>
     </requires>
     <requires type="static">
       <file>blx-dm.def</file>
@@ -65,23 +65,23 @@
       <file>spanish-iso.lbx</file>
     </requires>
   </internal>
-  <external package="biblatex" priority="5" active="0">
+  <external package="biblatex" priority="5" active="1">
     <generic>biber</generic>
     <cmdline>
       <binary>biber</binary>
-      <infile>libro-u0-u1-transmision</infile>
+      <infile>libro-u0-u1-transmision-v2</infile>
     </cmdline>
     <input>
-      <file>libro-u0-u1-transmision.bcf</file>
+      <file>libro-u0-u1-transmision-v2.bcf</file>
     </input>
     <output>
-      <file>libro-u0-u1-transmision.bbl</file>
+      <file>libro-u0-u1-transmision-v2.bbl</file>
     </output>
     <provides type="dynamic">
-      <file>libro-u0-u1-transmision.bbl</file>
+      <file>libro-u0-u1-transmision-v2.bbl</file>
     </provides>
     <requires type="dynamic">
-      <file>libro-u0-u1-transmision.bcf</file>
+      <file>libro-u0-u1-transmision-v2.bcf</file>
     </requires>
   </external>
 </requests>
