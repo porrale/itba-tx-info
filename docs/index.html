@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITBA 25.26 | Transmisión de la Información</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --itba-navy: #072146;
+      --itba-blue: #004481;
+      --itba-mid: #1464a5;
+      --itba-sky: #2a86ca;
+      --itba-ice: #e8f1f8;
+      --bg-page: #f3f7fb;
+      --bg-card: #ffffff;
+      --text-main: #0f2537;
+      --text-muted: #52677a;
+      --border-soft: #d6e4f0;
+      --colab-bg: #fff4e5;
+      --colab-text: #b45309;
+      --pdf-bg: #e6f0fa;
+      --pdf-text: #004481;
+      --slides-bg: #e0f2fe;
+      --slides-text: #0369a1;
+      --shadow-sm: 0 2px 8px rgba(7, 33, 70, 0.06);
+      --shadow-md: 0 8px 24px rgba(7, 33, 70, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--itba-navy) 0%, var(--itba-blue) 60%, var(--itba-mid) 100%);
+      color: #ffffff;
+      padding: 2.75rem 1.5rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-institucional {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      color: #cfe4f7;
+      max-width: 720px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      font-size: 0.88rem;
+      color: #e1effb;
+    }
+
+    .header-meta a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .controls-wrapper {
+      max-width: 1140px;
+      margin: -1.75rem auto 2rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.4rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--bg-page);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--itba-sky);
+      background: #ffffff;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--itba-sky);
+      color: var(--itba-blue);
+    }
+
+    .tab-btn.active {
+      background: var(--itba-blue);
+      border-color: var(--itba-blue);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1140px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .refresh-btn {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--itba-mid);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      background: var(--itba-ice);
+    }
+
+    .section-block {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      color: var(--itba-navy);
+      font-weight: 700;
+    }
+
+    .count-pill {
+      background: var(--itba-ice);
+      color: var(--itba-blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--itba-sky);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .unit-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--itba-mid);
+      background: var(--itba-ice);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .type-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .badge-colab { background: var(--colab-bg); color: var(--colab-text); }
+    .badge-pdf   { background: var(--pdf-bg);   color: var(--pdf-text); }
+    .badge-slide { background: var(--slides-bg); color: var(--slides-text); }
+    .badge-code  { background: #eef2ff; color: #3730a3; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--itba-navy);
+      word-break: break-word;
+    }
+
+    .card-path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .btn-action {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: background 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--itba-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--itba-navy);
+    }
+
+    .btn-secondary {
+      background: var(--bg-page);
+      color: var(--itba-blue);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-secondary:hover {
+      background: var(--itba-ice);
+    }
+
+    .loader, .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-soft);
+      border-radius: 12px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge-institucional">ITBA · Departamento de Sistemas Digitales y Datos</div>
+      <h1>25.26 Transmisión de la Información</h1>
+      <p>Portal académico sincronizado automáticamente con el repositorio oficial de la cátedra: apuntes teóricos, presentaciones, cuadernos en Google Colab y guías de laboratorio.</p>
+      <div class="header-meta">
+        <span><strong>Carrera:</strong> Ingeniería Electrónica</span>
+        <span><strong>Docente:</strong> MSc. Ing. Edgardo Porral</span>
+        <span><strong>Repositorio:</strong> <a href="https://github.com/porrale/itba-tx-info" target="_blank" rel="noopener">github.com/porrale/itba-tx-info</a></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-wrapper">
+    <div class="controls-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar por unidad, tema, Fourier, QAM, Colab, TP...">
+      </div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-btn active" data-filter="all">Todo</button>
+        <button class="tab-btn" data-filter="programa">Programa</button>
+        <button class="tab-btn" data-filter="apuntes">Apuntes PDF</button>
+        <button class="tab-btn" data-filter="slides">Presentaciones</button>
+        <button class="tab-btn" data-filter="colab">Cuadernos Colab</button>
+        <button class="tab-btn" data-filter="labs">Laboratorios</button>
+        <button class="tab-btn" data-filter="integradoras">Actividades</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="status-bar">
+      <span id="statusText">Sincronizando repositorio...</span>
+      <button class="refresh-btn" id="refreshBtn" title="Forzar actualización desde GitHub">↻ Actualizar índice</button>
+    </div>
+
+    <div id="contentContainer">
+      <div class="loader">Consultando árbol de archivos en GitHub...</div>
+    </div>
+  </main>
+
+  <footer>
+    Instituto Tecnológico de Buenos Aires (ITBA) · Cátedra 25.26 Transmisión de la Información · Actualización dinámica vía GitHub API
+  </footer>
+
+  <script>
+    const CONFIG = {
+      owner: "porrale",
+      repo: "itba-tx-info",
+      branch: "main",
+      slidesMdPath: "presentaciones-clases/enlaces-google-slides.md",
+      cacheKey: "itba_tx_info_tree_v2",
+      cacheTTL: 15 * 60 * 1000 // 15 minutos en caché
+    };
+
+    const SECTIONS = [
+      { id: "programa",     title: "Programa Analítico y Planificación",    prefix: "00-programa-y-planificacion/" },
+      { id: "apuntes",      title: "Apuntes de Cátedra (Teoría)",           prefix: "apuntes-teoria/pdf/" },
+      { id: "slides",       title: "Presentaciones y Google Slides",        prefix: "presentaciones-clases/" },
+      { id: "colab",        title: "Cuadernos Interactivos (Google Colab)", prefix: "cuadernos-colab/" },
+      { id: "labs",         title: "Trabajos Prácticos de Laboratorio",     prefix: "laboratorios/" },
+      { id: "integradoras", title: "Actividades Integradoras",              prefix: "actividades-integradoras/" }
+    ];
+
+    let allItems = [];
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    function formatTitle(filename) {
+      return filename
+        .replace(/\.[^/.]+$/, "")
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, l => l.toUpperCase());
+    }
+
+    function extractUnitTag(path) {
+      const matchUnidad = path.match(/unidad-(\d+)/i);
+      if (matchUnidad) return `Unidad ${parseInt(matchUnidad[1], 10)}`;
+      const matchTP = path.match(/tp(\d+)/i);
+      if (matchTP) return `Laboratorio TP ${parseInt(matchTP[1], 10)}`;
+      if (path.startsWith("00-programa")) return "Planificación";
+      if (path.startsWith("apuntes-teoria")) return "Apunte Teórico";
+      if (path.startsWith("presentaciones-clases")) return "Diapositivas";
+      if (path.startsWith("actividades-integradoras")) return "Evaluación";
+      return "Recurso";
+    }
+
+    function parseGoogleSlidesMarkdown(mdText) {
+      const slides = [];
+      const lines = mdText.split(/\r?\n/);
+      for (const line of lines) {
+        if (!line.trim().startsWith("|") || line.includes("---") || line.toLowerCase().includes("enlace google slides")) continue;
+        const cols = line.split("|").map(c => c.trim()).filter(Boolean);
+        if (cols.length >= 3) {
+          const linkMatch = cols[2].match(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/);
+          if (linkMatch) {
+            slides.push({
+              section: "slides",
+              unit: cols[0],
+              title: cols[1],
+              path: "Google Slides (En línea)",
+              type: "slide",
+              primaryUrl: linkMatch[2],
+              primaryLabel: "Abrir Google Slides",
+              secondaryUrl: null
+            });
+          }
+        }
+      }
+      return slides;
+    }
+
+    async function fetchRepoData(forceRefresh = false) {
+      const statusEl = document.getElementById("statusText");
+      const container = document.getElementById("contentContainer");
+
+      try {
+        let treeData = null;
+        let slidesMd = "";
+
+        if (!forceRefresh) {
+          const cached = sessionStorage.getItem(CONFIG.cacheKey);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Date.now() - parsed.timestamp < CONFIG.cacheTTL) {
+              treeData = parsed.treeData;
+              slidesMd = parsed.slidesMd || "";
+              statusEl.textContent = "Índice cargado desde caché local (sincronizado)";
+            }
+          }
+        }
+
+        if (!treeData) {
+          statusEl.textContent = "Consultando GitHub API...";
+          const treeUrl = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${CONFIG.branch}?recursive=1`;
+          const res = await fetch(treeUrl);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          treeData = await res.json();
+
+          // Solo pedimos enlaces-google-slides.md si efectivamente existe en el árbol del repo (evita el error 404)
+          const hasSlidesMd = (treeData.tree || []).some(
+            node => node.type === "blob" && node.path === CONFIG.slidesMdPath
+          );
+
+          if (hasSlidesMd) {
+            const mdRes = await fetch(`https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${CONFIG.slidesMdPath}`);
+            if (mdRes.ok) slidesMd = await mdRes.text();
+          }
+
+          sessionStorage.setItem(CONFIG.cacheKey, JSON.stringify({
+            timestamp: Date.now(),
+            treeData,
+            slidesMd
+          }));
+          statusEl.textContent = `Sincronizado con rama "${CONFIG.branch}" · ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+        }
+
+        const items = [];
+
+        if (slidesMd) {
+          items.push(...parseGoogleSlidesMarkdown(slidesMd));
+        }
+
+        (treeData.tree || []).forEach(node => {
+          if (node.type !== "blob") return;
+          const p = node.path;
+          if (p.endsWith(".gitkeep") || p.startsWith("docs/")) return;
+
+          const matchedSection = SECTIONS.find(s => p.startsWith(s.prefix));
+          if (!matchedSection) return;
+
+          const fileName = p.split("/").pop();
+          const isIpynb = fileName.endsWith(".ipynb");
+          const isPdf = fileName.endsWith(".pdf");
+          const isCode = /\.(py|c|cpp|h|tex|grc)$/i.test(fileName);
+
+          if (!isIpynb && !isPdf && !isCode) return;
+
+          let type = "code";
+          let primaryUrl = `https://github.com/${CONFIG.owner}/${CONFIG.repo}/blob/${CONFIG.branch}/${p}`;
+          let primaryLabel = "Ver código";
+          let secondaryUrl = `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${p}`;
+          let secondaryLabel = "Descargar";
+
+          if (isIpynb) {
+            type = "colab";
+            primaryUrl = `https://colab.research.google.com/github/${CONFIG.owner}/${CONFIG.repo}/blob/${CONFIG.branch}/${p}`;
+            primaryLabel = "Abrir en Colab";
+            secondaryUrl = `https://github.com/${CONFIG.owner}/${CONFIG.repo}/blob/${CONFIG.branch}/${p}`;
+            secondaryLabel = "Ver en GitHub";
+          } else if (isPdf) {
+            type = "pdf";
+            primaryUrl = `https://github.com/${CONFIG.owner}/${CONFIG.repo}/blob/${CONFIG.branch}/${p}`;
+            primaryLabel = "Ver PDF";
+            secondaryUrl = `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${p}`;
+            secondaryLabel = "Descargar";
+          }
+
+          items.push({
+            section: matchedSection.id,
+            unit: extractUnitTag(p),
+            title: formatTitle(fileName),
+            path: p,
+            type,
+            primaryUrl,
+            primaryLabel,
+            secondaryUrl,
+            secondaryLabel
+          });
+        });
+
+        allItems = items;
+        render();
+      } catch (err) {
+        statusEl.textContent = "Error de conexión con GitHub";
+        container.innerHTML = `<div class="empty-state">No se pudo cargar el repositorio (${err.message}). Verificá que el repositorio sea público o intentá nuevamente en unos minutos.</div>`;
+      }
+    }
+
+    function render() {
+      const container = document.getElementById("contentContainer");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allItems.filter(item => {
+        const matchesSection = currentFilter === "all" || item.section === currentFilter;
+        const matchesQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.unit.toLowerCase().includes(q) ||
+          item.path.toLowerCase().includes(q);
+        return matchesSection && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No se encontraron materiales que coincidan con tu búsqueda. A medida que subas archivos a las carpetas del repositorio aparecerán aquí automáticamente.</div>`;
+        return;
+      }
+
+      let html = "";
+      SECTIONS.forEach(sec => {
+        const secItems = filtered.filter(i => i.section === sec.id);
+        if (secItems.length === 0) return;
+
+        html += `
+          <section class="section-block">
+            <div class="section-header">
+              <h2>${sec.title}</h2>
+              <span class="count-pill">${secItems.length}</span>
+            </div>
+            <div class="cards-grid">
+              ${secItems.map(item => {
+                const badgeClass = item.type === "colab" ? "badge-colab" :
+                                   item.type === "pdf"   ? "badge-pdf" :
+                                   item.type === "slide" ? "badge-slide" : "badge-code";
+                const badgeText  = item.type === "colab" ? "Colab" :
+                                   item.type === "pdf"   ? "PDF" :
+                                   item.type === "slide" ? "Slides" : "Código";
+                return `
+                  <article class="card">
+                    <div>
+                      <div class="card-top">
+                        <span class="unit-tag">${item.unit}</span>
+                        <span class="type-badge ${badgeClass}">${badgeText}</span>
+                      </div>
+                      <h3 class="card-title" style="margin-top:0.65rem;">${item.title}</h3>
+                      <div class="card-path">${item.path}</div>
+                    </div>
+                    <div class="card-actions">
+                      <a href="${item.primaryUrl}" target="_blank" rel="noopener" class="btn-action btn-primary">${item.primaryLabel}</a>
+                      ${item.secondaryUrl ? `<a href="${item.secondaryUrl}" target="_blank" rel="noopener" class="btn-action btn-secondary">${item.secondaryLabel}</a>` : ""}
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById("filterTabs").addEventListener("click", e => {
+      if (!e.target.classList.contains("tab-btn")) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentFilter = e.target.dataset.filter;
+      render();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      fetchRepoData(true);
+    });
+
+    fetchRepoData(false);
+  </script>
+</body>
+</html>
