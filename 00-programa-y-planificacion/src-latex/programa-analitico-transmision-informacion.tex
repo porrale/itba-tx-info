@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{top=2.3cm, bottom=2.3cm, left=2.3cm, right=2.3cm, headheight=14pt}
+\usepackage{fontspec}
+\usepackage[spanish, english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelfont{rm}{Noto Sans}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{hyperref}
+
+% Paleta institucional sobria en tonos azules
+\definecolor{itbablue}{RGB}{0, 51, 102}
+\definecolor{accentblue}{RGB}{20, 82, 140}
+\definecolor{diffblue}{RGB}{10, 58, 122} % Azul oscuro para resaltar contenidos nuevos/actualizados
+\definecolor{darkgray}{RGB}{45, 45, 45}
+\definecolor{lightgraybg}{RGB}{246, 248, 251}
+\definecolor{diffbg}{RGB}{238, 244, 252}
+\definecolor{borderblue}{RGB}{180, 205, 230}
+
+% Macro para resaltar las incorporaciones y modificaciones respecto al programa histórico (2023)
+\newcommand{\diff}[1]{\textcolor{diffblue}{#1}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accentblue,
+    citecolor=accentblue,
+    urlcolor=accentblue
+}
+
+% Encabezados y pie de página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{darkgray}{\textbf{ITBA} -- Ingeniería Electrónica}}
+\fancyhead[R]{\small\textcolor{darkgray}{\textbf{25.26} Transmisión de la Información}}
+\fancyfoot[L]{\small\textcolor{darkgray}{Borrador Programa Analítico Actualizado}}
+\fancyfoot[R]{\small\textcolor{darkgray}{Página \thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% Formato de secciones
+\titleformat{\section}{\color{itbablue}\normalfont\Large\bfseries}{\thesection}{1em}{}[{\titlerule[0.8pt]}]
+\titleformat{\subsection}{\color{accentblue}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\color{darkgray}\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% Entornos destacados
+\newtcolorbox{infobox}[1]{
+    colback=lightgraybg, colframe=itbablue, fonttitle=\bfseries\color{white},
+    title=#1, arc=1.5mm, boxrule=0.8pt, left=7pt, right=7pt, top=5pt, bottom=5pt, breakable
+}
+
+\newtcolorbox{diffnotebox}[1]{
+    colback=diffbg, colframe=diffblue, fonttitle=\bfseries\color{white},
+    title=#1, arc=1.5mm, boxrule=0.9pt, left=7pt, right=7pt, top=5pt, bottom=5pt, breakable
+}
+
+\begin{document}
+
+% Portada institucional
+\begin{titlepage}
+    \centering
+    \vspace*{1.0cm}
+    {\Huge \bfseries \color{itbablue} Instituto Tecnológico de Buenos Aires}\\[0.4cm]
+    {\Large \bfseries \color{darkgray} Carrera de Ingeniería Electrónica}\\[1.5cm]
+    
+    {\Huge \bfseries \color{accentblue} Borrador PROGRAMA ANALÍTICO DE CÁTEDRA 1.0 }\\[0.3cm]
+    {\LARGE \bfseries Transmisión de la Información}\\[0.2cm]
+    {\Large Código de Asignatura: \textbf{25.26}}\\[1.2cm]
+    
+    \rule{\linewidth}{1.5pt}\\[0.4cm]
+    {\Large \bfseries Plan de Actualización Curricular, Laboratorio y Estado del Arte Tecnológico}\\[0.2cm]
+    {\normalsize Incorporación de Modulaciones Contemporáneas (1024/4096-QAM, AMC, GFSK),}\\[0.1cm]
+    {\normalsize Técnicas de Acceso y Espectro (FHSS, DSSS, OFDM, MIMO), Redes Ópticas Pasivas (GPON/XGS-PON),}\\[0.1cm]
+    {\normalsize Fundamentos de Criptografía y Seguridad} y Marco Regulatorio RAMATEL (ENACOM)\\[0.2cm]
+    \rule{\linewidth}{1.5pt}\\[1.5cm]
+
+    \begin{minipage}{0.85\textwidth}
+        \centering
+        \textbf{Carga Horaria Total:} 102 horas reloj (17 semanas / 34 clases de 3 horas)\\
+        \textbf{Créditos Académicos:} 6 créditos\\
+        \textbf{Distribución:} \diff{54 hs Teóricas -- 24 hs Resolución de Problemas -- 24 hs Laboratorio}\\
+        \textbf{Régimen de Cursada:} Cuatrimestral
+    \end{minipage}
+
+    \vfill
+    {\large \textbf{Ciclo Lectivo Actualizado}}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\begin{diffnotebox}{Nota Editorial: Convención Visual de Actualización Curricular}
+A los efectos de facilitar la comparación rápida con el programa histórico de la asignatura (Plan 2023), \textbf{\diff{todos los contenidos, unidades temáticas, actividades de integración, cargas horarias de laboratorio, referencias bibliográficas y criterios de evaluación incorporados o ampliados en esta actualización se encuentran resaltados en color azul oscuro}}. El texto en color negro corresponde al núcleo analítico clásico preservado del programa original.
+\end{diffnotebox}
+\vspace{0.3cm}
+
+\section{Fundamentación y Diagnóstico de la Reforma Curricular}
+
+La asignatura \textbf{Transmisión de la Información (código 25.26)} constituye el núcleo formativo troncal para la comprensión físico-matemática, el modelado estadístico y el diseño de sistemas de telecomunicaciones modernos en el Instituto Tecnológico de Buenos Aires (ITBA).
+
+El programa histórico presentaba una sólida estructura analítica basada en las obras clásicas de Claude Shannon, León Couch, B. P. Lathi y Norman Abramson. No obstante, una auditoría curricular integral identificó \diff{cuatro dimensiones críticas de actualización}:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \diff{\textbf{Incorporación de carga horaria de laboratorio formal (de 0 hs a 24 hs):}} Los contenidos se impartían casi exclusivamente en pizarra y resolución analítica teórica (89 horas teóricas). \diff{El nuevo programa reasigna horas hacia \textbf{24 horas de laboratorio computacional y experimental} con Python (Google Colab) y plataformas accesibles de radiofrecuencia (RTL-SDR / GNU Radio) e interfaces embebidas (ESP32-S3).}
+    \item \diff{\textbf{Brecha tecnológica en modulación digital pasabanda y control de errores:}} Los temarios tradicionales concluían en constelaciones clásicas (QPSK, 16-QAM y 64-QAM). \diff{En la actualidad, los estándares masivos han escalado hacia densidades extremas: \textbf{1024-QAM} en Wi-Fi 6/6E (IEEE 802.11ax) y \textbf{4096-QAM} en Wi-Fi 7 (IEEE 802.11be), demandando el estudio riguroso de la distancia euclídea mínima entre símbolos, los requerimientos de relación señal a ruido (S/N), la Modulación y Codificación Adaptativa (\textit{Adaptive Modulation and Coding} / AMC / \textit{Link Adaptation}) y los códigos modernos (LDPC y Polares).}
+    \item \diff{\textbf{Sistemas inalámbricos, redes ópticas de acceso y marco regulatorio argentino:}} \diff{Se incorporan de forma explícita las modulaciones de envolvente constante para bajo consumo (\textbf{GFSK} en Bluetooth Clásico y BLE), los métodos de mitigación de interferencias y acceso (\textbf{FHSS}, \textbf{DSSS}, \textbf{OFDM} y \textbf{MIMO}), las arquitecturas de acceso óptico pasivo (\textbf{GPON / XGS-PON}) y el marco regulatorio del \textbf{RAMATEL} (\textit{Registro de Actividades y Materiales de Telecomunicaciones} de ENACOM) para homologación de equipos en el país.}
+    \item \diff{\textbf{Confidencialidad, integridad y seguridad en sistemas de transmisión:}} \diff{Se integra el modelo de secreto perfecto de Shannon (1949), la aritmética en cuerpos finitos de Galois aplicada al cifrado simétrico (AES), la criptografía de clave pública (Diffie-Hellman, RSA, ECC/PKI) y los mecanismos de cifrado nativos en redes inalámbricas (WPA3, BLE) y ópticas (GPON).}
+\end{enumerate}
+
+\section{Objetivos Generales y Competencias a Desarrollar}
+
+Al finalizar el curso, los estudiantes estarán capacitados para:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Modelar analíticamente} señales y procesos estocásticos en los dominios del tiempo y de la frecuencia mediante la Transformada de Fourier, funciones de autocorrelación y densidades espectrales (ESD y PSD).
+    \item \textbf{Calcular y optimizar} parámetros de ruido físico (ruido térmico de Johnson-Nyquist, figura de ruido y temperatura equivalente) aplicando la ecuación de Friis en cadenas de recepción en cascada.
+    \item \textbf{Aplicar los teoremas de Shannon} sobre entropía de fuentes, compresión sin pérdidas (Huffman, LZW) y capacidad de canales ruidosos continuos y discretos.
+    \item \textbf{Diseñar y evaluar esquemas de codificación de canal} para detección y corrección de errores (bloques lineales, Hamming, CRC-32, convolucionales con decodificación de Viterbi\diff{, e introducción a códigos LDPC y Polares}).
+    \item \textbf{Analizar sistemas de transmisión digital en banda base}, cuantificando la interferencia intersimbólica (ISI), el filtrado de coseno alzado de Nyquist y la detección óptima mediante filtro adaptado.
+    \item \textbf{Evaluar constelaciones multinivel avanzadas} (16/64\diff{/1024/4096}-QAM, PSK\diff{, GFSK}), analizando el compromiso entre eficiencia espectral (bps/Hz), consumo de potencia y probabilidad de error de bit (BER).
+    \item \diff{\textbf{Implementar y simular transceptores multiportadora (OFDM)} con prefijo cíclico, sincronización básica y técnicas de espectro ensanchado (DSSS y FHSS), comprendiendo los fundamentos de diversidad espacial MIMO.}
+    \item \textbf{Calcular presupuestos de enlace (\textit{Link Budget})} para medios guiados (fibra óptica monomodo \diff{y redes de acceso pasivas \textbf{GPON / XGS-PON}}) y enlaces inalámbricos terrestres y satelitales (GEO \diff{y LEO}) mediante la ecuación de transmisión en espacio libre de Friis.
+    \item \diff{\textbf{Analizar mecanismos criptográficos y de seguridad en comunicaciones}, relacionando la entropía de Shannon con los algoritmos simétricos (AES), asimétricos (PKI/ECC) y su interacción con el ruido del canal.}
+    \item \diff{\textbf{Interpretar la normativa oficial RAMATEL (ENACOM)}, verificando especificaciones técnicas de potencia radiada (PIRE), máscaras de emisión espectral y requisitos de homologación de dispositivos.}
+\end{itemize}
+
+\newpage
+\section{Contenidos Analíticos por Unidades Temáticas}
+
+\subsection{\diff{Unidad 0: Modelo General de Comunicación e Interfaces Biológicas}}
+\begin{itemize}[leftmargin=*]
+    \item \diff{\textbf{El Modelo General de Comunicación de Shannon (1948):} Objetivo fundamental de un sistema de telecomunicaciones. Estructura canónica en bloques funcionales: fuente de información (analógica o discreta), transmisor, canal físico de transmisión, fuente de ruido estocástico (agitación térmica de Johnson-Nyquist y ruido cuántico frente a distorsión determinística), receptor y destinatario. Principio o Teorema de Separación de Fuente y Canal: compresión estadística hacia el límite de entropía frente a la incorporación de redundancia estructurada para control de errores.}
+    \item \diff{\textbf{La Interfaz Auditiva Humana (Fisiología y Psicoacústica):} Transducción acústico-mecánico-eléctrica. Adaptación mecánica de impedancias mediante la cadena osicular del oído medio. Mecánica coclear y análisis tonotópico en la membrana basilar como banco biológico de filtros pasabanda en paralelo (base rígida para frecuencias agudas hasta 20 kHz y ápice flexible para frecuencias graves hasta 20 Hz). Parámetros cuantitativos de la audición: banda audible, zona de máxima sensibilidad (1 kHz a 4 kHz), rango dinámico de presión sonora (0 a 120 dB SPL), resolución de intensidad y resolución temporal. Ley Acústica de Ohm-Helmholtz: comportamiento del oído como analizador espectral de magnitud con insensibilidad relativa a la fase entre armónicos estacionarios.}
+    \item \diff{\textbf{Producción de Voz y el Estándar Telefónico ITU-T G.712:} Modelo acústico fuente-filtro del habla: excitación glótica periódica (frecuencia fundamental $F_0$) y resonancias del tracto vocal (formantes $F_1$, $F_2$ y $F_3$ que definen la inteligibilidad fonética). Justificación fisiológica de la banda pasante telefónica comercial (300 Hz a 3400 Hz, canalización de 4 kHz y muestreo PCM a 8 kHz): preservación de los formantes esenciales y reconstrucción cortical de la fundamental ausente mediante el fenómeno psicoacústico del residuo o fundamental virtual.}
+    \item \diff{\textbf{La Interfaz Visual Humana (Fotometría, Video y Sensibilidad a la Fase):} Captura retiniana en el espectro visible (380 nm a 750 nm). Fotorreceptores: conos en la fóvea centralis (visión fotópica cromática RGB y máxima agudeza espacial) frente a bastones periféricos (visión escotópica nocturna acromática de alta sensibilidad). Límites perceptuales en sistemas de imagen y televisión: agudeza espacial (1 minuto de arco), persistencia retiniana (40 a 100 ms), cadencia de cuadros y frecuencias de refresco para eliminar parpadeo (normas PAL a 50 Hz y NTSC a 60 Hz). Sensibilidad crítica a la distorsión de fase en video: impacto del retardo de grupo no constante sobre las transiciones de luminancia (aparición de desenfoque, halos y dobles contornos o \textit{ghosting}) y exigencia de fase estrictamente lineal.}
+\end{itemize}
+
+\subsection{Unidad 1: Señales, Análisis Espectral y Definiciones de Ancho de Banda}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Representación de Señales:} Señales continuas determinísticas y aperiódicas. Condiciones de Dirichlet. Par de Transformadas Continuas de Fourier (CFT) en frecuencia física (Hz) y frecuencia angular (rad/s). Restricciones para señales reales: simetría hermítica, magnitud par y fase impar.
+    \item \textbf{Teoremas Fundamentales:} Conservación de energía de Parseval y Rayleigh. Densidad Espectral de Energía (ESD) en Joules/Hz. Teorema de convolución temporal y funciones de transferencia de sistemas lineales e invariantes en el tiempo (LTI). Escalamiento temporal y principio de incertidumbre de Gabor-Heisenberg. Modulación y traslación frecuencial.
+    \item \textbf{Pares Clave:} Pulso rectangular y función sinc. Nulos espectrales y ancho de lóbulo principal. Impulso delta de Dirac y trenes de impulsos.
+    \item \textbf{Densidad Espectral de Potencia (PSD):} Clasificación formal entre señales de energía y de potencia. Función de autocorrelación temporal y Teorema de Wiener-Khinchin. Cálculo de potencia total a partir de la densidad espectral de potencia y de la autocorrelación en el origen.
+    \item \diff{\textbf{Análisis Espectral Discreto (DFT/FFT):} Formulación de la Transformada Discreta de Fourier (DFT) y algoritmo rápido FFT de Cooley-Tukey. Resolución espectral y relación con el tiempo de observación. Fenómeno de fuga espectral (\textit{spectral leakage}) por truncamiento temporal. Mitigación mediante ventaneo: funciones Rectangular, Hanning, Hamming y Blackman.}
+    \item \textbf{Criterios de Ancho de Banda:} Ancho a mitad de potencia (3 dB), ancho nulo a nulo, ancho equivalente de ruido y criterio de potencia fraccional contenida al 99 por ciento (estándar FCC).
+\end{itemize}
+
+\subsection{Unidad 2: Ruido Físico, Factores de Ruido y Cadenas Receptoras en Cascada}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Mecanismos Físicos de Ruido:} Agitación térmica de electrones (ruido de Johnson-Nyquist) y densidad espectral bilateral plana. Proceso estocástico blanco gaussiano aditivo (AWGN). Ruido de disparo (\textit{shot noise}) en junturas semiconductoras y ruido de parpadeo o ruido rosa.
+    \item \textbf{Caracterización de Cuadripolos:} Ancho de banda equivalente de ruido de filtros pasantes. Factor de Ruido, Figura de Ruido en decibeles y Temperatura equivalente de ruido referida a temperatura ambiente estándar.
+    \item \textbf{Cadenas en Cascada y Ecuación de Friis:} Formulación de Friis para factores de ruido y temperaturas equivalentes de sistemas multietapa. Función crítica del amplificador de bajo ruido (LNA) en la etapa de entrada. Modelado de líneas de transmisión y atenuadores pasivos acoplados.
+    \item \diff{\textbf{Compatibilidad Electromagnética (EMC):} Principios de apantallamiento, blindaje electrostático y magnético, bucles de masa y puesta a tierra.}
+\end{itemize}
+
+\subsection{Unidad 3: Teoría de la Información y Codificación de Fuente}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Medida de la Información y Entropía:} Cantidad de información propia medida en bits. Fuentes discretas sin memoria (DMS) y Entropía de Shannon. Entropía máxima para alfabetos equiprobables.
+    \item \textbf{Fuentes con Memoria:} Cadenas de Markov de orden 1 y superior. Matriz de probabilidades de transición, vector de estado estacionario y entropía condicional en régimen permanente.
+    \item \textbf{Codificación de Fuente sin Pérdidas:} Códigos unívocamente decodificables e instantáneos (de prefijo). Desigualdad de Kraft-McMillan. Primer Teorema de Shannon sobre longitud media mínima de palabra código.
+    \item \textbf{Algoritmos Clásicos y Modernos:} Algoritmo de compresión de Huffman binario y generalizado; cálculo de eficiencia y redundancia. Codificación aritmética. Algoritmos basados en diccionario: Lempel-Ziv LZ77, LZ78 y LZW. Introducción a la codificación con pérdidas y función de distorsión de tasa.
+\end{itemize}
+
+\subsection{Unidad 4: Capacidad de Canal y Codificación de Canal (Control de Errores)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Modelado de Canales Discretos:} Canal Binario Simétrico (BSC) y Canal Binario con Borrado (BEC). Probabilidades conjuntas, condicionales y dispersión. Información mutua y definición de capacidad de canal discreto.
+    \item \textbf{Segundo Teorema de Shannon:} Límite fundamental de capacidad en bits por segundo para canales continuos limitados en banda con ruido térmico aditivo gaussiano blanco (Teorema de Shannon-Hartley). Eficiencia espectral límite y cota mínima de relación energía por bit a densidad espectral de ruido (límite de Shannon).
+    \item \textbf{Control de Error en la Capa Física:} Detección y corrección hacia adelante (FEC) frente a petición de repetición automática (ARQ). Distancia de Hamming mínima, cotas de detección y capacidad de corrección de errores.
+    \item \textbf{Códigos Lineales de Bloque:} Matrices generadora y de paridad. Espacio vectorial nulo dual. Decodificación por síndrome. Código de Hamming (7, 4) perfecto.
+    \item \textbf{Códigos Cíclicos y Convolucionales:} Ideales algebraicos sobre campos binarios y polinomio generador. Control de Redundancia Cíclica (CRC-16 y CRC-32). Códigos convolucionales: registros de desplazamiento, diagramas de estados, diagramas de Trellis y algoritmo de decodificación de Viterbi (decisión dura y decisión blanda).
+    \item \diff{\textbf{Códigos Correctores Modernos (LDPC y Polares):} Introducción conceptual a los códigos de comprobación de paridad de baja densidad (\textit{Low-Density Parity-Check}, LDPC) y códigos polares (\textit{Polar Codes}), ganancia de codificación cercana al límite de Shannon y su adopción en estándares 5G NR, Wi-Fi 6/7 y comunicaciones ópticas y satelitales.}
+\end{itemize}
+
+\begin{diffnotebox}{Actividad Integradora de Mitad de Cuatrimestre: Trabajo de Investigación y Microclase (Post-Teoría de la Información)}
+\diff{Inmediatamente después de completar los contenidos de Teoría de la Información, Codificación de Fuente y Capacidad de Canal (Unidades 3 y 4), los estudiantes desarrollan en equipos de tres integrantes un \textbf{Trabajo Práctico de Investigación Aplicada} sobre un catálogo de retos tecnológicos contemporáneos:}
+\begin{itemize}[leftmargin=*]
+    \item \diff{\textbf{Opciones Temáticas (Catálogo de Retos):} (1) Compresión sin pérdidas DEFLATE y árboles de Huffman en código fuente; (2) Modelos predictivos de texto mediante Cadenas de Markov y entropía condicional; (3) Detección temprana de ataques DDoS mediante caída de entropía en tráfico de red; (4) Pérdida de paquetes en streaming multimedia en tiempo real modelada como Canal Binario con Borrado (BEC); (5) Análisis de capacidad límite de Shannon-Hartley en redes de acceso modernas (FTTH, Wi-Fi 6 y constelaciones satelitales LEO); y (6) Compresión perceptual de audio digital (MP3/AAC) y umbral de enmascaramiento acústico.}
+    \item \diff{\textbf{Entregable Escrito (Formato Paper Científico):} Documento técnico estructurado con título, autores, resumen (\textit{abstract}), palabras clave, introducción teórica, metodología de modelado, resultados con simulaciones en Python, conclusiones críticas y referencias bibliográficas bajo norma ISO 690:2021.}
+    \item \diff{\textbf{Instancia de Exposición Oral (Jornada de Microclases):} Defensa técnica grupal de 30 minutos totales, con participación individual obligatoria de 10 minutos por cada integrante y evaluación conceptual complementaria.}
+\end{itemize}
+\end{diffnotebox}
+
+\subsection{Unidad 5: Modulaciones Analógicas Continuas (AM y Angulares)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Modulación de Amplitud:} Traslación espectral. Portadora suprimida de doble banda lateral (DSB-SC). AM comercial con gran portadora: índice de modulación, condición de no sobremodulación, rendimiento de potencia y detección de envolvente.
+    \item \textbf{Banda Lateral Única (SSB) y Residual (VSB):} Formulación conceptual y analítica mediante Transformada de Hilbert. Método de filtrado pasabanda y método de desfase de Hartley. Modulación VSB para video analógico.
+    \item \textbf{Modulaciones Angulares (FM y PM):} Fase y frecuencia instantánea. FM de banda angosta (NBFM) y banda ancha (WBFM). Análisis armónico mediante funciones de Bessel de primera especie. Índice de modulación y regla de ancho de banda de Carson.
+    \item \textbf{Receptores Superheterodinos y Estéreo:} Frecuencia intermedia (FI), rechazo de canal imagen y doble conversión. Desempeño frente a ruido AWGN, efecto umbral y multiplexación estéreo FM.
+\end{itemize}
+
+\subsection{Unidad 6: Digitalización y Transmisión Digital en Banda Base}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Muestreo y Modulación de Pulsos:} Teorema del Muestreo de Nyquist-Shannon. Modulaciones analógicas de pulsos: PAM, PWM y PPM.
+    \item \textbf{Modulación por Codificación de Pulsos (PCM):} Cuantificación uniforme, ruido de cuantificación y relación señal a ruido de cuantificación según el número de bits. Cuantificación no uniforme logarítmica: estándares ITU-T Ley Mu (Norteamérica) y Ley A (Europa y Argentina). Modulación Delta (DM) y distorsión por sobrecarga de pendiente.
+    \item \textbf{Transmisión Digital en Banda Base y Códigos de Línea:} Formatos de señalización: NRZ-L, NRZ-M, RZ, Manchester, Bipolar AMI, HDB3 y B6ZS. Densidades espectrales, contenido de corriente continua y recuperación de sincronismo de reloj.
+    \item \textbf{Interferencia Intersimbólica (ISI):} Primer y segundo criterio de Nyquist para transmisión libre de distorsión. Filtro conformador de coseno alzado y factor de caída (\textit{roll-off}). \diff{Análisis cualitativo y cuantitativo del Diagrama de Ojo.}
+    \item \textbf{Detección Óptima en Banda Base:} Principio y diseño del Filtro Adaptado (\textit{Matched Filter}) para maximizar la relación señal a ruido en el instante de muestreo. Evaluación de la tasa de error de bit (BER) para pulsos antipodales mediante la función Q de Gauss.
+\end{itemize}
+
+\subsection{Unidad 7: Modulaciones Digitales Pasabanda y Multinivel de Alto Orden}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Espacio de Señales:} Base ortonormal mediante el proceso de ortogonalización de Gram-Schmidt. Canales en fase (I) y en cuadratura (Q).
+    \item \textbf{Modulaciones Binarias Pasabanda:} BASK/OOK, BFSK coherente y no coherente, y BPSK. Constelaciones unidimensionales y probabilidad de error.
+    \item \textbf{Modulaciones en Cuadratura y Fase Continua:} QPSK con codificación Gray. Variantes para limitación de fluctuaciones de envolvente: Offset-QPSK (OQPSK) y QPSK rotada en pi cuartos. Modulación por desplazamiento mínimo (MSK).
+    \item \diff{\textbf{Modulación GFSK (\textit{Gaussian Frequency-Shift Keying}):}
+    \begin{itemize}
+        \item Filtrado gaussiano previo de los pulsos para suavizar las transiciones de frecuencia y compactar drásticamente los lóbulos laterales del espectro.
+        \item Preservación de la \textbf{envolvente constante}, permitiendo el empleo de amplificadores de potencia no lineales de alta eficiencia energética (Clase C y E).
+        \item Aplicación fundamental en comunicaciones inalámbricas de bajo consumo y alimentadas por batería: \textbf{Bluetooth Clásico} y \textbf{Bluetooth Low Energy (BLE)}.
+    \end{itemize}}
+    \item \textbf{Modulaciones Multinivel (M-QAM y M-PSK):} Geometría de constelaciones rectangulares 16-QAM y 64-QAM. Cálculo de la distancia euclídea mínima entre puntos de constelación y probabilidad de error de símbolo.
+    \item \diff{\textbf{Estado del Arte Tecnológico en Modulación QAM:}
+    \begin{itemize}
+        \item \textbf{1024-QAM en Wi-Fi 6 / 6E (IEEE 802.11ax):} 10 bits por símbolo, incrementando la tasa física en un 25 por ciento respecto a 256-QAM.
+        \item \textbf{4096-QAM en Wi-Fi 7 (IEEE 802.11be):} Matriz densa de 64 por 64 símbolos en el plano complejo en fase y cuadratura, transportando 12 bits por símbolo.
+        \item \textbf{Compromiso Físico y Sensibilidad:} Reducción extrema de la distancia mínima entre símbolos ante potencias medias normalizadas, exigiendo relaciones señal a ruido muy elevadas (entre 35 y 40 dB) y enlaces de línea de vista libre de obstáculos.
+        \item \textbf{Modulación y Codificación Adaptativa (AMC / \textit{Link Adaptation}):} Mecanismos de conmutación dinámica (\textit{fallback} automático desde 4096-QAM hacia 1024-QAM, 256-QAM, 64-QAM, QPSK y BPSK) en función del monitoreo continuo de la calidad del canal para preservar la tasa de error requerida.
+    \end{itemize}}
+\end{itemize}
+
+\subsection{Unidad 8: Acceso al Medio, Espectro Ensanchado, Multiportadora (OFDM) y MIMO}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Técnicas Clásicas de Multiplexación y Acceso:} FDM/FDMA, TDM/TDMA (jerarquías digitales plesiócronas E1/T1) y WDM/DWDM sobre fibra óptica.
+    \item \textbf{Sistemas de Espectro Ensanchado (\textit{Spread Spectrum}):}
+    \begin{itemize}
+        \item Transmisión deliberada con un ancho de banda muy superior al mínimo de Nyquist.
+        \item \diff{\textbf{DSSS (\textit{Direct-Sequence Spread Spectrum}):} Secuencias pseudoaleatorias (códigos PN mediante registros LFSR, códigos de Barker). Ganancia de procesamiento como relación entre ancho de banda ensanchado y tasa de bits. Inmunidad frente a interferencias de banda angosta y bloqueadores intencionales (\textit{jamming}). Aplicaciones en Wi-Fi 802.11b, Zigbee (IEEE 802.15.4) y GPS.}
+        \item \diff{\textbf{FHSS (\textit{Frequency-Hopping Spread Spectrum}):} Conmutación pseudoaleatoria rápida de la frecuencia portadora en canales estrechos. Mitigación del desvanecimiento selectivo y colisiones en bandas no licenciadas (ISM 2.4 GHz). Aplicación en Bluetooth Clásico (1600 saltos por segundo en 79 canales) y radiocomunicaciones seguras.}
+    \end{itemize}
+    \item \diff{\textbf{OFDM (\textit{Orthogonal Frequency-Division Multiplexing}):}
+    \begin{itemize}
+        \item Principio de ortogonalidad entre subportadoras estrechas espaciadas por la inversa del tiempo útil de símbolo, transformando un canal selectivo en frecuencia en múltiples canales planos en paralelo.
+        \item Implementación computacional eficiente mediante Transformada Rápida de Fourier Inversa (IFFT) en transmisión y Transformada Rápida de Fourier (FFT) en recepción.
+        \item Inserción del \textbf{Prefijo Cíclico (CP)}: copia de la cola del símbolo en la cabeza para absorber el retardo de dispersión multitrayecto (\textit{delay spread}), eliminando completamente la interferencia intersimbólica y preservando la ortogonalidad.
+        \item Sincronización en tiempo y frecuencia (desviación de portadora CFO y fluctuación de temporización) y estimación básica de canal mediante subportadoras piloto.
+        \item Aplicaciones masivas: Wi-Fi 802.11a/g/n/ac/ax/be, telefonía celular 4G LTE y 5G NR, televisión digital terrestre (ISDB-T / DVB-T) y xDSL.
+    \end{itemize}}
+    \item \diff{\textbf{Sistemas Multiantena (MIMO y \textit{Beamforming}):} Principios de diversidad espacial, multiplexación espacial (incremento de capacidad en canales MIMO) y conformación de haz (\textit{beamforming}) en redes inalámbricas de alta capacidad (Wi-Fi 6/7 y 5G).}
+\end{itemize}
+
+\subsection{Unidad 9: Medios Guiados, Redes Ópticas Pasivas (GPON), Radioenlaces y Normativa RAMATEL}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Medios Guiados:} Líneas de transmisión bifilares y par trenzado (UTP/STP); diafonía (NEXT, FEXT) y atenuación dependiente de la frecuencia. Cable coaxial y guías de onda. Fibra óptica monomodo (SMF) y multimodo (MMF); perfil de índice, apertura numérica (NA), ventanas ópticas (850, 1310, 1550 nm), atenuación por dispersión Rayleigh y picos de agua. Dispersión cromática y balance de potencia óptica (\textit{Link Power Budget}).
+    \item \diff{\textbf{Redes Ópticas Pasivas de Acceso (FTTH / GPON y XGS-PON):}
+    \begin{itemize}
+        \item \textbf{Arquitectura Punto-Multipunto (P2MP):} Elementos de planta externa y central: terminal de línea óptica (\textbf{OLT}), divisores ópticos pasivos (\textit{splitters} 1 a N), red de distribución óptica (ODN) y unidades de red óptica (\textbf{ONT/ONU}).
+        \item \textbf{Estándares ITU-T G.984 (GPON) e ITU-T G.9807 (XGS-PON):} Asignación de longitudes de onda mediante WDM en bajada (\textit{downstream}, 1490 nm y 1577 nm) y subida (\textit{upstream}, 1310 nm y 1270 nm), tasas simétricas y asimétricas (2.5 Gbps / 1.25 Gbps en GPON; 10 Gbps simétricos en XGS-PON).
+        \item \textbf{Acceso Múltiple y Capa Física Óptica:} Multiplexación por división de tiempo en subida (\textbf{TDMA}), transmisión en modo ráfaga (\textit{burst mode}), ecualización de retardo (\textit{ranging}) y codificación de línea NRZ con \textit{scrambling} y corrección FEC (Reed-Solomon).
+        \item \textbf{Dimensionamiento y Balance Óptico (ODN Link Budget):} Cálculo de pérdidas por atenuación kilométrica, relación de división del \textit{splitter} (1:32, 1:64, 1:128), conectores, empalmes por fusión y márgenes de seguridad según clases ópticas (B+ y C+).
+    \end{itemize}}
+    \item \textbf{Propagación en Espacio Libre y Radioenlaces (Terrestres y Satelitales):} Ecuación de transmisión de Friis en espacio libre. Pérdida de trayectoria en espacio libre (FSPL), figura de mérito del receptor (G/T), relación portadora a densidad de ruido, margen de desvanecimiento (\textit{fade margin}) y cálculo completo de radioenlaces de microondas terrestres y satelitales en órbita geoestacionaria (GEO) \diff{y órbita baja (LEO: efecto Doppler dinámico y traspaso o \textit{handover})}.
+    \item \diff{\textbf{Marco Regulatorio y Homologación RAMATEL (ENACOM en Argentina):}
+    \begin{itemize}
+        \item \textbf{Definición y alcance del RAMATEL:} Naturaleza del \textit{Registro de Actividades y Materiales de Telecomunicaciones} administrado por el Ente Nacional de Comunicaciones (ENACOM). Obligatoriedad legal de inscripción y homologación para todo equipo que utilice el espectro radioeléctrico o se conecte a las redes públicas en la República Argentina.
+        \item \textbf{Ensayos Técnicos en Laboratorios Acreditados:} Medición de potencia radiada isotrópica equivalente (PIRE), verificación contra máscaras de emisión espectral, emisiones fuera de banda y espurias, y cumplimiento de la atribución de bandas (incluyendo la habilitación de la banda no licenciada de 6 GHz para Wi-Fi 6E/7).
+        \item \textbf{Protocolo de Certificación y Marcado:} Identificación alfanumérica obligatoria en los productos (etiquetado CNC/ENACOM con formato H-XXXXX) y responsabilidades de ingeniería.
+        \item \textbf{Criterios de Diseño en Ingeniería Electrónica e IoT:} Análisis de viabilidad técnica y económica entre integrar módulos comerciales pre-certificados (con antena incorporada y certificado vigente) frente a desarrollar etapas de radiofrecuencia discretas desde cero, las cuales exigen certificación completa de laboratorio.
+    \end{itemize}}
+\end{itemize}
+
+\subsection{\diff{Unidad 10: Fundamentos de Criptografía y Seguridad en Sistemas de Transmisión}}
+\begin{itemize}[leftmargin=*]
+    \item \diff{\textbf{Teoría de la Información aplicada al Secreto (Modelo de Shannon, 1949):}
+    \begin{itemize}
+        \item Elementos de un sistema criptográfico: mensaje en claro, clave secreta, criptograma, equívoco de la clave y equívoco del mensaje.
+        \item Condición estadística de \textbf{Secreto Perfecto}: independencia mutua entre el mensaje original y el texto cifrado observado en el canal. Análisis del cifrador de libreta de un solo uso (\textit{One-Time Pad}) y sus restricciones prácticas de longitud y distribución segura de claves.
+        \item Principios de diseño de Shannon: \textbf{Confusión} (ocultar la relación estadística entre la clave y el criptograma) y \textbf{Difusión} (propagar la redundancia del mensaje hacia todo el bloque cifrado mediante el efecto avalancha).
+    \end{itemize}}
+    \item \diff{\textbf{Criptografía Clásica y Aritmética en Cuerpos Finitos de Galois:}
+    \begin{itemize}
+        \item Esquemas históricos de sustitución monoalfabética y polialfabética (César, Afín, Vigenère), transposición y cifrado matricial de Hill. Vulnerabilidad frente al criptoanálisis estadístico mediante el estudio de frecuencias y entropía empírica del lenguaje.
+        \item Operaciones algebraicas en cuerpos finitos binarios extendidos: articulación matemática entre los códigos cíclicos y BCH de control de errores y los algoritmos modernos de cifrado por bloques.
+    \end{itemize}}
+    \item \diff{\textbf{Criptografía Simétrica Moderna:}
+    \begin{itemize}
+        \item \textbf{Cifradores de Flujo frente a Cifradores de Bloque:} Generadores de secuencias pseudoaleatorias basados en registros de desplazamiento con realimentación lineal (LFSR, vinculados a secuencias PN de DSSS) frente a redes de sustitución-permutación (SPN).
+        \item \textbf{Estándar AES (\textit{Advanced Encryption Standard}):} Estructura de rondas de sustitución de bytes, desplazamiento de filas, mezcla de columnas y suma de subclave; longitudes de clave de 128, 192 y 256 bits, y modos de operación en comunicaciones (CTR y GCM con autenticación AEAD). Interacción crítica entre la tasa de error de bit (BER) del canal físico y la propagación de errores en el descifrado (jerarquía de codificación FEC previa al cifrado).
+    \end{itemize}}
+    \item \diff{\textbf{Criptografía Asimétrica (Clave Pública) e Infraestructura PKI:}
+    \begin{itemize}
+        \item Intercambio de claves y problemas computacionales difíciles: protocolo \textbf{Diffie-Hellman} (logaritmo discreto), \textbf{RSA} (factorización entera) y \textbf{ECC} (criptografía de curva elíptica para dispositivos embebidos e IoT).
+        \item Integridad y autenticidad: funciones resumen criptográficas (SHA-256 y SHA-3), códigos de autenticación de mensajes (MAC/HMAC), firma digital, certificados X.509 y autoridades certificantes (PKI).
+    \end{itemize}}
+    \item \diff{\textbf{Seguridad en Redes de Comunicaciones Modernas:}
+    \begin{itemize}
+        \item Protección de enlaces inalámbricos: evolución en IEEE 802.11 (WPA2-AES/CCMP a WPA3-SAE) y emparejamiento seguro en Bluetooth Low Energy (ECDH y AES-CCM).
+        \item Seguridad en redes ópticas pasivas (\textbf{GPON / XGS-PON}): cifrado en sentido descendente (\textit{downstream broadcast}) mediante AES-128 en modo contador (estándar ITU-T G.984.3) para mitigar la interceptación pasiva en divisores ópticos.
+        \item Introducción a la seguridad post-cuántica y principios físicos de Distribución Cuántica de Claves (QKD, protocolo BB84).
+    \end{itemize}}
+\end{itemize}
+
+\begin{diffnotebox}{Actividad Integradora de Cierre de Cuatrimestre: Desafío de Criptografía y Criptoanálisis Asistido por IA (Post-Unidad 10)}
+\diff{Como cierre aplicado tras desarrollar los fundamentos de criptografía (Unidad 10), se realiza en el aula una simulación táctica de transmisión segura en canal hostil (\textbf{Operación Criptográfica}), donde cada estudiante asume alternativamente los roles de \textbf{Emisor} y \textbf{Criptoanalista} asistido por modelos de Inteligencia Artificial generativa:}
+\begin{itemize}[leftmargin=*]
+    \item \diff{\textbf{Escalera de 10 Niveles de Complejidad Ascendente:} Construcción y ataque de 10 mensajes protegidos en capas progresivas: desde esquemas clásicos triviales (codificación Morse/ASCII, Atbash, César y transposición), pasando por cifrados polialfabéticos y algebraicos (sustitución monoalfabética, Afín, Vigenère y Playfair/Hill), hasta el muro criptográfico moderno (supercifrado de doble capa y cifrado simétrico AES con codificación Base64).}
+    \item \diff{\textbf{Dinámica Cronometrada en 4 Etapas (90 minutos):} (1) Creación y cifrado en modo privado con verificación obligatoria de reversibilidad para detectar alucinaciones aritméticas de la IA (20 min); (2) Intercambio de criptogramas por canal hostil bajo regla estricta de conocimiento cero sin fuga de metadatos ni claves (5 min); (3) Desafío de criptoanálisis contrarreloj con presupuesto acumulado de 5 minutos por nivel (50 min); y (4) Validación cruzada de planillas y debate analítico final (15 min).}
+    \item \diff{\textbf{Síntesis Pedagógica (La Batalla por la Entropía y Principio de Kerckhoffs):} Análisis empírico del punto de quiebre donde el reconocimiento estadístico de patrones de los modelos de lenguaje colapsa: los cifrados clásicos (niveles 1 a 5) conservan baja entropía y redundancia lingüística explotable por IA, mientras que los cifrados modernos (niveles 8 a 10) maximizan la difusión y la confusión hasta equiparar la salida con ruido térmico de máxima entropía, demostrando que la fuerza bruta semántica nunca sustituye a la clave secreta.}
+\end{itemize}
+\end{diffnotebox}
+
+\newpage
+\section{\diff{Plan de Trabajos Prácticos de Laboratorio (24 Horas)}}
+
+\diff{El nuevo plan de estudios incorpora entre 3 y 5 Trabajos Prácticos de Laboratorio  de 4 horas cada uno, combinando simulación numérica en Python (Google Colab) y medición con instrumental de banco y módulos embebidos:}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c p{5.5cm} X c}
+\toprule
+\textbf{TP} & \textbf{Título de la Práctica} & \textbf{Contenido Específico y Metodología} & \textbf{Horas} \\
+\midrule
+\textbf{1} & \diff{Análisis Espectral, FFT y Modelado de Ruido Térmico} & \diff{Implementación de la FFT, análisis de fuga espectral con ventanas Hanning y Blackman, cálculo de ancho de banda al 99 por ciento y generación de procesos estocásticos AWGN.} & \diff{4 hs} \\
+\midrule
+\textbf{2} & \diff{Codificación de Fuente, Compresión y Capacidad de Shannon} & \diff{Construcción de árboles de Huffman y algoritmos LZW. Simulación de canales BSC y BEC, verificación de capacidad de Shannon y medición de entropía en mensajes cifrados.} & \diff{4 hs} \\
+\midrule
+\textbf{3} & \diff{ A futuro ( Equipamiento costoso necesario) Modulación Analógica frente a Ruido y Receptor Superheterodino} & \diff{Generación de señales AM y FM. Captura con receptor RTL-SDR / GNU Radio, cálculo del índice de modulación y verificación de la regla de Carson.} & \diff{4 hs} \\
+\midrule
+\textbf{4} & \diff{Transmisión en Banda Base, Diagrama de Ojo y Filtro Adaptado} & \diff{Generación de secuencias PRBS (NRZ, Manchester, AMI) mediante placa ESP32-S3. Medición de interferencia intersimbólica en osciloscopio } & \diff{4 hs} \\
+\midrule
+\textbf{5} & \diff{A futuro ( Equipamiento costoso necesario) Constelaciones Digitales Multinivel y Adaptación de Enlace (AMC)} & \diff{Trazado de constelaciones BPSK, QPSK y 16/64/1024-QAM. Medición de tasa de error de bit frente a relación señal a ruido (\textit{fallback}).} & \diff{4 hs} \\
+\midrule
+
+\bottomrule
+\end{tabularx}
+\caption{\diff{Cronograma articulado de laboratorios prácticos.}}
+\end{table}
+
+\section{Metodología de Enseñanza y Régimen de Evaluación}
+
+\subsection{Metodología Pedagógica}
+La cursada se estructura bajo la modalidad de \diff{\textbf{aula-laboratorio integrada}}:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Clases Teóricas Participativas (\diff{54 hs}):} Deducción analítica rigurosa de las leyes de transmisión y discusión de casos de diseño en ingeniería.
+    \item \textbf{Talleres de Resolución de Problemas (\diff{24 hs}):} Ejercitación sobre situaciones reales de dimensionamiento de canales, filtros, enlaces inalámbricos \diff{y seguridad criptográfica}.
+    \item \diff{\textbf{Prácticas de Laboratorio y Actividades de Integración (24 hs):} Desarrollo de los de 3 a 5 Trabajos Prácticos de laboratorio y ejecución de las dos instancias integradoras de mitad y fin de cuatrimestre (Paper y Microclase de Teoría de la Información, y Desafío de Criptoanálisis Asistido por IA).}
+\end{itemize}
+
+\subsection{Sistema de Evaluación y Aprobación}
+\begin{infobox}{Régimen de Calificación}
+Para regularizar y aprobar la asignatura, los estudiantes deberán cumplimentar:
+\begin{enumerate}
+    \item \textbf{Primer Examen Parcial (Semana 8 / Clase 15):} Evaluación individual escrita teórico-práctica sobre Unidades 1 a 4 (Análisis espectral, ruido, Teoría de la Información y codificación). Ponderación: \diff{\textbf{35 por ciento}}.
+    \item \textbf{Segundo Examen Parcial (Semana 17 / Clase 34):} Evaluación individual escrita teórico-práctica sobre Unidades 5 a \diff{10} (Modulaciones analógicas y digitales, espacio de señales, \diff{OFDM/MIMO, redes ópticas GPON, radioenlaces y criptografía}). Ponderación: \diff{\textbf{35 por ciento}}.
+    \item \diff{\textbf{Evaluación Práctica y Actividades Integradoras (Continua):} Entrega de informes técnicos y defensa oral del 100 por ciento de los 6 Trabajos Prácticos de Laboratorio, el Paper Científico con Microclase de mitad de cuatrimestre y la participación en el Desafío de Criptografía Asistido por IA de cierre. Ponderación: \textbf{30 por ciento}.}
+\end{enumerate}
+La calificación final se obtiene mediante la suma ponderada de los tres componentes: 35 por ciento correspondiente al Primer Examen Parcial, 35 por ciento correspondiente al Segundo Examen Parcial \diff{y 30 por ciento correspondiente a la Evaluación Práctica y Actividades Integradoras}.
+\end{infobox}
+
+\section{Bibliografía}
+
+\subsection{Bibliografía Básica y Obligatoria}
+\begin{enumerate}
+    \item \textbf{Couch, León W. II:} \textit{Sistemas de Comunicación Digitales y Analógicos}, 7.ª edición, México DF: Pearson Educación, 2008.
+    \item \textbf{Abramson, Norman:} \textit{Teoría de la Información y Codificación}, Madrid: Paraninfo, 1986.
+    \item \diff{\textbf{Lathi, B. P. \& Ding, Zhi:} \textit{Modern Digital and Analog Communication Systems}, 4.ª edición, Nueva York: Oxford University Press, 2009.}
+\end{enumerate}
+
+\subsection{Bibliografía Complementaria}
+\begin{enumerate}[resume]
+    \item \textbf{Haykin, Simon:} \textit{Communication Systems}, 4.ª edición, Nueva York: John Wiley \& Sons, 2001.
+    \item \textbf{Carlson, A. Bruce \& Crilly, Paul B.:} \textit{Sistemas de Comunicación}, 5.ª edición, México: McGraw-Hill, 2010.
+    \item \textbf{Ott, Henry W.:} \textit{Noise Reduction Techniques in Electronic Systems}, 2.ª edición, Nueva York: John Wiley \& Sons, 1988.
+    \item \diff{\textbf{Sklar, Bernard:} \textit{Digital Communications: Fundamentals and Applications}, 2.ª edición, Upper Saddle River: Prentice Hall, 2001.}
+    \item \diff{\textbf{Agrawal, Govind P.:} \textit{Fiber-Optic Communication Systems}, 5.ª edición, Hoboken: John Wiley \& Sons, 2021.}
+    \item \diff{\textbf{Stallings, William:} \textit{Cryptography and Network Security: Principles and Practice}, 8.ª edición, Hoboken: Pearson, 2020.}
+    \item \diff{\textbf{Paar, Christof \& Pelzl, Jan:} \textit{Understanding Cryptography: A Textbook for Students and Practitioners}, Berlín: Springer, 2010.}
+    \item \diff{\textbf{Unión Internacional de Telecomunicaciones (ITU-T):} Recomendaciones \textit{G.984.x (Gigabit-capable Passive Optical Networks - GPON)} y \textit{G.9807.1 (10-Gigabit-capable symmetric passive optical network - XGS-PON)}.}
+    \item \diff{\textbf{Ente Nacional de Comunicaciones (ENACOM):} \textit{Compendio Normativo del Registro de Actividades y Materiales de Telecomunicaciones (RAMATEL)}, República Argentina.}
+\end{enumerate}
+
+\end{document}
