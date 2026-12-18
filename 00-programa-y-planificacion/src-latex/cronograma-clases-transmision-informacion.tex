@@ -1,0 +1,176 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{top=2.0cm, bottom=2.0cm, left=1.8cm, right=1.8cm, headheight=14pt}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{hyperref}
+
+% Paleta institucional ITBA en tonos azules
+\definecolor{itbablue}{RGB}{0, 51, 102}
+\definecolor{accentblue}{RGB}{20, 82, 140}
+\definecolor{darkgray}{RGB}{45, 45, 45}
+\definecolor{lightgraybg}{RGB}{244, 247, 251}
+\definecolor{evalbg}{RGB}{230, 240, 250}
+\definecolor{tpbg}{RGB}{240, 245, 250}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accentblue,
+    urlcolor=accentblue,
+    pdftitle={Cronograma de Clases - 25.26 Transmision de la Informacion (ITBA)},
+    pdfauthor={Catedra 25.26 - ITBA}
+}
+
+% Encabezados y pies de pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{darkgray}{\textbf{ITBA} -- Departamento de Sistemas Digitales y Datos}}
+\fancyhead[R]{\small\textcolor{darkgray}{\textbf{25.26} Transmisión de la Información}}
+\fancyfoot[L]{\small\textcolor{darkgray}{Cronograma Cuatrimestral (17 Semanas / 34 Clases)}}
+\fancyfoot[R]{\small\textcolor{darkgray}{Página \thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% Estilo de secciones
+\titleformat{\section}{\color{itbablue}\normalfont\large\bfseries}{\thesection.}{0.6em}{}[{\titlerule[0.8pt]}]
+\titleformat{\subsection}{\color{accentblue}\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+
+\newtcolorbox{infobox}[1]{
+    colback=lightgraybg, colframe=itbablue, fonttitle=\bfseries\color{white},
+    title=#1, arc=1.5mm, boxrule=0.8pt, left=8pt, right=8pt, top=5pt, bottom=5pt, breakable
+}
+
+\begin{document}
+
+% Encabezado institucional superior (sin portada vacia, listo para uso docente)
+\noindent
+\begin{tcolorbox}[colback=itbablue, colframe=itbablue, arc=2mm, boxrule=0pt, left=12pt, right=12pt, top=10pt, bottom=10pt]
+    {\footnotesize\bfseries\color{white!80} INSTITUTO TECNOLÓGICO DE BUENOS AIRES (ITBA) \hfill INGENIERÍA ELECTRÓNICA}\\[4pt]
+    {\LARGE\bfseries\color{white} Cronograma de Clases -- Transmisión de la Información (25.26)}\\[3pt]
+    {\normalsize\color{white!90} Planificación Cuatrimestral: 17 Semanas $\cdot$ 2 Clases Semanales de 3 Horas $\cdot$ 102 Horas Reloj}
+\end{tcolorbox}
+
+\vspace{0.2cm}
+
+\begin{infobox}{Distribución Horaria y Modalidad de Cursada}
+\small
+\begin{tabular}{@{}p{0.32\textwidth}p{0.35\textwidth}p{0.31\textwidth}@{}}
+    \textbf{Carga Total:} 102 hs reloj & \textbf{Cursada:} 2 clases/sem. (3 hs c/u) & \textbf{Créditos:} 6 créditos \\[2pt]
+    \textbf{Clases Teóricas:} 54 hs & \textbf{Resolución de Problemas:} 24 hs & \textbf{Lab. / Integración:} 24 hs \\
+\end{tabular}
+\end{infobox}
+
+\section{Cronograma Clase a Clase (34 Sesiones)}
+
+La columna \textbf{Fecha} queda dispuesta para completar según el calendario académico oficial de cada cuatrimestre (considerando eventuales feriados). Las filas resaltadas corresponden a instancias de laboratorio (\textbf{TP 1--TP 6}), actividades integradoras y exámenes parciales.
+
+\vspace{0.15cm}
+
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}c c c >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{9.7cm}@{}}
+\toprule
+\textbf{Sem.} & \textbf{Clase} & \textbf{Fecha} & \textbf{Unidad / Instancia} & \textbf{Contenidos y Actividades (Bloque de 3 hs)} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Sem.} & \textbf{Clase} & \textbf{Fecha} & \textbf{Unidad / Instancia} & \textbf{Contenidos y Actividades (Bloque de 3 hs)} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r}{\textit{\footnotesize Continúa en la página siguiente...}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & 1 & \rule{1.2cm}{0.3pt} & \textbf{Pres. / Unidad 0} & Presentación de la materia y régimen de cursada. Modelo general de Shannon (1948), separación fuente-canal e interfaces biológicas (oído, voz/ITU-T G.712, visión y fase en video). \\
+1 & 2 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 1} & Transformada Continua de Fourier (CFT), condiciones de Dirichlet, simetría hermítica, teoremas de Parseval/ESD, convolución LTI, incertidumbre de Gabor-Heisenberg y pares clave. \\
+\midrule
+2 & 3 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 1} & Señales de energía vs. potencia, autocorrelación, Teorema de Wiener-Khinchin, DFT/FFT, fuga espectral, ventaneo (Hanning, Hamming, Blackman) y criterios de ancho de banda. \\
+2 & 4 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 2} & Ruido físico (térmico de Johnson-Nyquist, \textit{flicker}, disparo), ruido en sistemas LTI, ancho equivalente de ruido ($B_n$), factor/temperatura de ruido y fórmula de Friis en cascada. \\
+\midrule
+\rowcolor{tpbg}
+3 & 5 & \rule{1.2cm}{0.3pt} & \textbf{U1--U2 / TP 1} & Taller de problemas de Fourier y ruido. \textbf{TP 1:} Análisis espectral (FFT/ventaneo), ancho de banda al 99\% y caracterización de ruido AWGN y relación $S/N$. \\
+3 & 6 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 3} & Teoría de la Información: medida de información, entropía de fuentes discretas y de Markov, Primer Teorema de Shannon y codificación compacta óptima (Huffman). \\
+\midrule
+4 & 7 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 3} & Códigos de diccionario (LZW), canales discretos (DMC/BSC/BEC), información mutua, capacidad de canal discreto y continuo (Shannon-Hartley) y Segundo Teorema de Shannon. \\
+4 & 8 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 4} & Control de errores: paridad, códigos lineales de bloque, matriz generadora y de paridad, decodificación por síndrome, Hamming $(7,4)$ y códigos cíclicos / CRC. \\
+\midrule
+5 & 9 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 4} & Códigos convolucionales, diagramas de estados/trellis, algoritmo de decodificación de Viterbi e introducción a códigos modernos (LDPC y códigos polares). \\
+\rowcolor{tpbg}
+5 & 10 & \rule{1.2cm}{0.3pt} & \textbf{U3--U4 / TP 2} & Taller de entropía, capacidad y codificación. \textbf{TP 2:} Entropía empírica, compresión Huffman/LZW y simulación de capacidad en canales BSC/BEC. \\
+\midrule
+6 & 11 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 5} & Modulación analógica lineal: concepto de modulación, DSB-SC, AM con portadora, banda lateral única (SSB), banda lateral vestigial (VSB) y receptor superheterodino. \\
+6 & 12 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 5} & Modulación angular: PM y FM de banda angosta y banda ancha, regla de Carson, desempeño de AM y FM frente al ruido, umbral de FM y redes de preénfasis/deénfasis. \\
+\midrule
+\rowcolor{tpbg}
+7 & 13 & \rule{1.2cm}{0.3pt} & \textbf{U5 / TP 3} & Taller de modulación analógica. \textbf{TP 3:} Modulación y demodulación AM, DSB-SC y FM frente al ruido (simulación en Python/GNU Radio o enlace con banco/SDR). \\
+\rowcolor{evalbg}
+7 & 14 & \rule{1.2cm}{0.3pt} & \textbf{Integración / Repaso} & \textbf{Jornada de Microclases y Paper Científico} (mitad de cuatrimestre, Unidades 1--4) y clase de repaso e integración para el Primer Examen Parcial. \\
+\midrule
+\rowcolor{evalbg}
+8 & 15 & \rule{1.2cm}{0.3pt} & \textbf{\textcolor{itbablue}{1.\textsuperscript{er} PARCIAL}} & \textbf{\textcolor{itbablue}{Primer Examen Parcial (35\%):}} Evaluación individual escrita teórico-práctica sobre las \textbf{Unidades 1 a 4}. \\
+8 & 16 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 6} & Digitalización: Teorema del Muestreo (Nyquist-Shannon), PAM/PWM/PPM, cuantificación PCM uniforme, compansión logarítmica (Ley A y Ley $\mu$) y Modulación Delta. \\
+\midrule
+9 & 17 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 6} & Transmisión en banda base: códigos de línea (NRZ, RZ, Manchester, AMI, HDB3, B6ZS), criterio de Nyquist, filtro de coseno alzado, diagrama de ojo y filtro adaptado. \\
+\rowcolor{tpbg}
+9 & 18 & \rule{1.2cm}{0.3pt} & \textbf{U6 / TP 4} & Taller de banda base e ISI. \textbf{TP 4:} Generación de secuencias PRBS (NRZ, Manchester, AMI) con ESP32-S3, medición de interferencia intersimbólica (ISI) y diagrama de ojo. \\
+\midrule
+10 & 19 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 7} & Espacio de señales (ortogonalización de Gram-Schmidt, canales $I/Q$), modulaciones binarias (BASK, BFSK, BPSK), QPSK/OQPSK/MSK y modulación \textbf{GFSK} (Bluetooth/BLE). \\
+10 & 20 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 7} & Modulaciones multinivel $M$-PSK y $M$-QAM ($16/64$-QAM), \textbf{1024-QAM} (Wi-Fi 6/6E), \textbf{4096-QAM} (Wi-Fi 7), distancia mínima $d_{\min}$ y adaptación de enlace (\textbf{AMC}). \\
+\midrule
+\rowcolor{tpbg}
+11 & 21 & \rule{1.2cm}{0.3pt} & \textbf{U7 / TP 5} & Taller de constelaciones y BER. \textbf{TP 5:} Modulaciones pasabanda (BPSK, QPSK, 16/64/1024-QAM), dispersión de constelación, curvas $BER$ vs. $E_b/N_0$ y \textit{fallback} AMC. \\
+11 & 22 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 8} & Multiplexación clásica (FDM/TDM/WDM) y Espectro Ensanchado: \textbf{DSSS} (códigos PN/Barker, ganancia de procesamiento) y \textbf{FHSS} (Bluetooth/BLE, mitigación de interferencias). \\
+\midrule
+12 & 23 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 8} & Multiportadora \textbf{OFDM} (ortogonalidad, implementación IFFT/FFT, Prefijo Cíclico, sincronización/CFO) y sistemas multiantena (\textbf{MIMO} espacial y \textit{beamforming}). \\
+\rowcolor{tpbg}
+12 & 24 & \rule{1.2cm}{0.3pt} & \textbf{U8 / TP 6} & Taller de OFDM y acceso al medio. \textbf{TP 6:} Control de errores y ganancia de codificación sobre enlace digital (paridad, CRC, Hamming $(7,4)$ con kit ESP32-S3 / Pi 5). \\
+\midrule
+13 & 25 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 9} & Medios guiados: par trenzado (NEXT/FEXT), cable coaxial y fibra óptica (SMF/MMF, ventanas $850/1310/1550\text{ nm}$, dispersión cromática y balance de potencia óptica). \\
+13 & 26 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 9} & Redes ópticas pasivas (\textbf{GPON} ITU-T G.984 / \textbf{XGS-PON} ITU-T G.9807): arquitectura OLT--\textit{splitters}--ONT, TDMA en subida, modo ráfaga y presupuesto óptico ODN. \\
+\midrule
+14 & 27 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 9} & Radioenlaces y regulación: ecuación de Friis, FSPL, figura $G/T$, enlaces terrestres y satelitales \textbf{GEO/LEO} (Doppler, \textit{handover}) + \textbf{Normativa RAMATEL (ENACOM)}. \\
+14 & 28 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 9 (Práct.)} & Taller integrador de cálculo de enlaces: presupuesto óptico GPON (clases B+/C+), radioenlaces GEO/LEO y verificación de máscaras espectrales y PIRE según ENACOM. \\
+\midrule
+15 & 29 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 10} & Criptografía y seguridad en capa física/enlace: secreto perfecto de Shannon (1949), aritmética en cuerpos finitos de Galois y cifrado simétrico (\textbf{AES}, modos ECB/CBC/CTR). \\
+15 & 30 & \rule{1.2cm}{0.3pt} & \textbf{Unidad 10} & Criptografía de clave pública (Diffie-Hellman, RSA, \textbf{ECC/PKI}) y mecanismos de seguridad en redes inalámbricas y ópticas (WPA3, Bluetooth LE y cifrado GPON). \\
+\midrule
+\rowcolor{evalbg}
+16 & 31 & \rule{1.2cm}{0.3pt} & \textbf{U10 / Integración} & \textbf{Desafío de Criptografía Asistido por IA} + práctica en Python (entropía de texto cifrado y propagación de errores BER en modos AES frente a codificación FEC). \\
+16 & 32 & \rule{1.2cm}{0.3pt} & \textbf{Repaso / Consulta} & Repaso integral de Unidades 5 a 10 y resolución de ejercicios tipo parcial (modulaciones multinivel, OFDM, presupuesto GPON/satelital y criptografía). \\
+\midrule
+17 & 33 & \rule{1.2cm}{0.3pt} & \textbf{Cierre / Recup.} & Cierre de entregas y defensas orales de trabajos prácticos de laboratorio (30\%); instancia de recuperatorio o consultas finales según calendario de cátedra. \\
+\rowcolor{evalbg}
+17 & 34 & \rule{1.2cm}{0.3pt} & \textbf{\textcolor{itbablue}{2.\textsuperscript{do} PARCIAL}} & \textbf{\textcolor{itbablue}{Segundo Examen Parcial (35\%):}} Evaluación individual escrita teórico-práctica sobre las \textbf{Unidades 5 a 10}. \\
+
+\end{longtable}
+
+\normalsize
+
+\section{Régimen de Evaluación y Notas de Implementación}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{Primer Examen Parcial (Clase 15 -- 35\%):} Evaluación escrita individual teórico-práctica sobre las Unidades 1 a 4.
+    \item \textbf{Segundo Examen Parcial (Clase 34 -- 35\%):} Evaluación escrita individual teórico-práctica sobre las Unidades 5 a 10.
+    \item \textbf{Evaluación Práctica Continua (30\%):} Comprende la entrega técnica y defensa oral de los 6 Trabajos Prácticos de Laboratorio, el \textit{Paper} Científico con Jornada de Microclases (Clase 14) y el Desafío de Criptografía Asistido por IA (Clase 31).
+    \item \textbf{Nota sobre equipamiento de laboratorio:} Las prácticas experimentales de la segunda mitad del cuatrimestre (Clases 18, 21 y 24) están diseñadas para ejecutarse con simulación en Python/Google Colab y el banco modular accesible de \textbf{2 $\times$ ESP32-S3 + Raspberry Pi 5} (captura en modo monitor con Wireshark y análisis de tramas/BER), sin requerir instrumental RF de alto costo.
+\end{itemize}
+
+\end{document}
